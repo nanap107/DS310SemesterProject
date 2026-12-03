@@ -29,7 +29,7 @@ library(janitor)
 ```
 
 ```{r eval = TRUE }
-data <- read.csv2("data/data.csv")
+data <- read.csv2("data/data.csv") #Text Book for reading in european datasets.
 ```
 
 
@@ -47,7 +47,7 @@ The data set required some basic cleaning with such as re-coding gender from num
 ```{r include = TRUE}
 #Recoding and cleaning data
 students <- data |>
-  clean_names() |>
+  clean_names() |> #Text Book for janitor package
   select(marital_status, 
          course,
          previous_qualification, 
@@ -156,7 +156,7 @@ students <- data |>
       TRUE                     ~ as.character(scholarship_holder)
     ),
     
-    admission_grade = as.numeric(admission_grade) / 200 * 4.0,
+    admission_grade = as.numeric(admission_grade) / 200 * 4.0, #Text Book for changing admission grades to numeric values.
     
     target = factor(target, levels = c("Dropout" , "Enrolled" , "Graduate"))
   )
@@ -185,8 +185,8 @@ students |>
   summarize(Min = min(admission_grade),
             Max = max(admission_grade),
             Median = median(admission_grade),
-            SD = sd(admission_grade),
-            IQR = IQR(admission_grade)
+            SD = sd(admission_grade), #Text book for finding SQ
+            IQR = IQR(admission_grade) #Text book for finding IQR
             )
 ggplot(students, mapping = aes(x = admission_grade)) +
   geom_histogram(fill = "pink" , color = "black") +
@@ -206,8 +206,8 @@ students |>
   summarize(Min = min(age_at_enrollment),
             Max = max(age_at_enrollment),
             Median = median(age_at_enrollment),
-            SD = sd(age_at_enrollment),
-            IQR = IQR(age_at_enrollment)
+            SD = sd(age_at_enrollment), #Text book for finding SQ
+            IQR = IQR(age_at_enrollment) #Text book for finding IQR
             )
 
 ggplot(students, aes(x = age_at_enrollment)) +
