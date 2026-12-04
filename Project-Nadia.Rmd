@@ -321,6 +321,8 @@ We can see from the bar chat the distribution of students who have graduated and
 library(tidymodels)
 library(MASS)
 library(caret)
+
+#code was slowing down too much to have all libaries in the same section.
 ```
 
 In order to build a logistical regression model to help predict a students academic success only graduate or dropout are included for the prediction, enrolled variable has been filtered out, which removes 794 rows. The data was split into two groups one being the test data and the other being the train data. For the split the probability was set to 80% in order to train the machine logistical model to learn the relationship between the variables and the target that is being predicted. The test data will use the remaining 20% in order for the model to have a more simulated understanding of real world prediction. We will then fit and eliminate variables that do not aid in our prediction and test the models accuracy when applied to real world. 
@@ -334,8 +336,8 @@ students |>
 
 ```{r echo = FALSE}
 students <- students |>
-  filter(!is.na(target)) |>
-  mutate(target = factor(target, levels = c("Graduate" , "Dropout")),
+  filter(target != "Enrolled") |>
+  mutate(target = factor(target, levels = c("Graduate","Dropout")),
                          target = as.factor(target))
 ```
 
@@ -350,7 +352,6 @@ test_data <- testing(students_split)
 ```
 
 
-
 ```{r echo = FALSE}
 student_full_lg <- glm( target ~ ., data = train_data, family = "binomial")
 
@@ -359,9 +360,7 @@ glance(student_full_lg)
 ```
 
 ```{r echo=FALSE}
-library(MASS)
-
-student_step <- stepAIC(student_full_lg, direction = "backward")
+student_step <- stepAIC(student_full_lg, direction = "backward", trace = FALSE)
 tidy(student_step)
 glance(student_step)
 ```
@@ -397,16 +396,12 @@ student_num <-factor(student_num, levels = c("Dropout", "Graduate"))
 confusionMatrix(student_num, test_data$target, positive = "Graduate")
 ```
 
-This is ROC (predicting prob. of graduate)
+
+
 ```{r eval = FALSE}
-library(caret)
 
 student_roc <- as_tibble(student_pred) |>
   rename(pred = value)
-
-# Use bind columns to join the predicted values to the test data response values
-student_pred <- student_pred |>
-  bind_cols(test_data %>% select(variable, variable))
 
 # plot ROC curve
 student_pred |>
