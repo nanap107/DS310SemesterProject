@@ -7,60 +7,42 @@ output:
 date: "2026-10-01"
 ---
 
-```{r setup, include=TRUE}
-knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```{r setup, include = TRUE}
+knitr::opts_chunk$set(echo = FALSE, message = TRUE, warning = FALSE)
 ```
 
-## R Markdown
-
-This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
-
-When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
-
-
-
-Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
 
 ```{r include = TRUE}
 
 library(tidyverse)
 library(janitor)
+library(tidymodels)
+library(MASS)
+library(caret)
 
 ```
 
-```{r eval = TRUE }
+```{r eval = FALSE }
 data <- read.csv2("data/data.csv") #Text Book for reading in european datasets.
 ```
 
 
 ## Introduction
 
-This data set is exploring the different demographics of students in higher education. The data set was designed with the purpose of helping students that are at risk in order to offer further educational support. The data came from "Early Prediction of student’s Performance in Higher" by Mónica V. Martins, Daniel Tolledo, Jorge Machado, Luís M. T. Baptista, and Valentim Realinho. The data was found on UC Irvene Machine Learning Repository, "https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success". The data was collected from 2008 to 2019, the researcher were about to gather the data by combining several data sets together from different sources. Each row of the represents a student and their duration at a higher education school for one year, there are 4424 rows in the data set. I will be trying to create a predictive model to decipher weather there is a student will drop out, stay enrolled, or graduate based on their demographics. I plan on identifying which factors are associated with a students success or failure at these institutions. The variables I will be taking into account to help answer my research question of identifying which factors are associates with academic success are; martial status, course, previous qualifications, parent's education level, gender, admission grade, age of enrollment, parents occupation, educational special needs, scholarship holder and tuition fees, target. As a college student, I am interested in whether identifiable patterns in students backgrounds relate to academic success. For this proposal, I treat students who remain enrolled or graduate as academically successful, and students who drop out as at risk.
+This data set explores the different demographics of students in higher education. The data set was designed with the purpose of helping students that are at risk in order to offer further educational support. The data came from "Early Prediction of student’s Performance in Higher" by Mónica V. Martins, Daniel Tolledo, Jorge Machado, Luís M. T. Baptista, and Valentim Realinho. The data was found on UC Irvene Machine Learning Repository, "https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success". The data was collected from 2008 to 2019, the researcher were about to gather the data by combining several data sets together from different sources. Each row of the represents a student and their duration at a higher education school for one year and, there are 4424 rows in the data set. I plan to create a predictive model to decipher whether a student will drop out, stay enrolled, or graduate, based on their demographics. I plan on identifying which factors are associated with a students success or failure at these institutions. The variables I will be taking into account to help answer my research question are martial status, course, previous qualifications, parent's education level, gender, admission grade, age of enrollment, parents occupation, educational special needs, scholarship holder and tuition fees, target. As a college student, I am interested in whether identifiable patterns in students backgrounds relate to academic success. For this proposal, I treat students who remain enrolled or graduated as academically successful, and students who drop out as at risk.
 
 ## Variables selection
 The data set contains 36 predictor variables, so I narrowed my focus to those that describe a student’s background and circumstances at or near enrollment. This fits the dataset’s purpose of identifying at-risk students early, before academic performance data are available. I selected demographic variables, and two financial variables scholarship holder and tuition fees up to date. I excluded first and second semester course performance variables, since they would obscure the role of background factors. Nationality was also excluded since the data set seemed to mix in nationality as well languages making it difficult to distinguish nationality of each student. I also excluded economic variables such as unemployment, inflation, GDP since they describe the economy rather than individual students.
 
 ## Cleaning and Tidying Data
-The data set required some basic cleaning with such as re-coding gender from numerical values to categorical value. Martial status also needed to be re- coded to from numerical values both mother and father's occupation and education level needed to be changed from numerical values to categorical values. The data set also needed to be filtered for select columns, and have column names cleaned. 
+The data set required some basic cleaning with such as re-coding gender from numerical values to categorical value. Martial status also needed to be re- coded to from categorical values both mother and father's occupation and education level needed to be changed from numerical values to categorical values. The data set also needed to be filtered for select columns, and have column names cleaned. 
 
+glimpse(data)
 
-```{r include = TRUE}
+```{r include = TRUE, eval = FALSE}
 #Recoding and cleaning data
 students <- data |>
   clean_names() |> #Text Book for janitor package
-  select(marital_status, 
-         course,
-         previous_qualification, 
-         mother_s_qualification, father_s_qualification, 
-         mother_s_occupation, father_s_occupation, 
-         gender, 
-         admission_grade, 
-         age_at_enrollment,
-         educational_special_needs,
-         scholarship_holder,
-         tuition_fees_up_to_date,
-         target
-         ) |>
   mutate(
     gender = case_when(
       gender == "1" ~ "Male",
@@ -74,10 +56,24 @@ students <- data |>
       marital_status == 3 ~ "widower",
       marital_status == 4 ~ "divorced",
       marital_status == 5 ~ "facto union",
-      marital_status == 6 ~ "legally seperated",
+      marital_status == 6 ~ "legally separated",
       TRUE                  ~ as.character(marital_status)
     ),
     
+    #application mode grouped into broader categories!!!!
+    application_mode = case_when(
+      application_mode %in% c(1, 17, 18)         ~ "General Contingent",
+      application_mode %in% c(5, 16, 26, 27)     ~ "Special Contingent",
+      application_mode %in% c(2, 10)             ~ "Ordinance",
+      application_mode == 15                     ~ "International Student",
+      application_mode == 39                     ~ "Over 23 Years Old",
+      application_mode %in% c(7, 44, 53)         ~ "Previous Degree Holder",
+      application_mode %in% c(42, 43, 51, 57)    ~ "Transfer or Change of Course",
+      TRUE                                       ~ "Other"
+    ),
+    
+    
+    application_order = as.integer(application_order),
     
     course = case_when(
       course == 33   ~ "Biofuel Production Tech",
@@ -87,25 +83,40 @@ students <- data |>
       course == 9070 ~ "Communication Design",
       course == 9085 ~ "Veterinary Nursing",
       course == 9119 ~ "Informatics Engineering",
-      course == 9130 ~ "Equinculture",
+      course == 9130 ~ "Equiniculture",
       course == 9147 ~ "Management",
       course == 9238 ~ "Social Service",
       course == 9254 ~ "Tourism",
       course == 9500 ~ "Nursing",
       course == 9556 ~ "Oral Hygiene",
-      course == 9670 ~ "Advertising & Marketing Mgmt",
-      course == 9773 ~ "Journalism & Communication",
+      course == 9670 ~ "Advertising & Marketing",
+      course == 9773 ~ "Journalism",
       course == 9853 ~ "Basic Education",
       course == 9991 ~ "Management (evening)",
       TRUE           ~ as.character(course)
     ),
     
+    daytime_evening_attendance = case_when(
+      daytime_evening_attendance == 1 ~ "Daytime",
+      daytime_evening_attendance == 0 ~ "Evening",
+      TRUE                            ~ as.character(daytime_evening_attendance)
+    ),
+    
     previous_qualification = case_when(
-        previous_qualification %in% c(2, 3, 4, 5, 6, 40, 43) ~ "Higher Education",
-        previous_qualification %in% c(1, 9, 10, 12, 14, 15)  ~ "Secondary Education",
-        previous_qualification %in% c(39, 42)                ~ "Technical Education",
-        previous_qualification %in% c(19, 38)                ~ "Basic Education",
-        TRUE                                                 ~ NA
+      previous_qualification %in% c(2, 3, 4, 5, 6, 40, 43) ~ "Higher Education",
+      previous_qualification %in% c(1, 9, 10, 12, 14, 15)  ~ "Secondary Education",
+      previous_qualification %in% c(39, 42)                ~ "Technical Education",
+      previous_qualification %in% c(19, 38)                ~ "Basic Education",
+      TRUE                                                 ~ NA
+    ),
+    
+    #stored as text in the raw data, so convert to numeric
+    previous_qualification_grade = as.numeric(previous_qualification_grade),
+    
+    # 1 = Portuguese, everything else grouped
+    nacionality = case_when(
+      nacionality == 1 ~ "Portuguese",
+      TRUE             ~ "Other"
     ),
     
     mother_s_qualification = case_when(
@@ -142,9 +153,16 @@ students <- data |>
       TRUE                                                      ~"Other"
     ),
     
+    admission_grade = as.numeric(admission_grade) / 200 * 4.0, 
+    
+    # 0 and 1 numbers switched to yes/no variables
+    displaced = ifelse(displaced == 1, "Yes", "No"),
+    
     educational_special_needs = ifelse(
       educational_special_needs == 1,  "Yes" , "No"
     ),
+    
+    debtor = ifelse(debtor == 1, "Yes", "No"),
     
     tuition_fees_up_to_date = ifelse(
       tuition_fees_up_to_date == 1,  "Yes" , "No" 
@@ -156,17 +174,35 @@ students <- data |>
       TRUE                     ~ as.character(scholarship_holder)
     ),
     
-    admission_grade = as.numeric(admission_grade) / 200 * 4.0, #Text Book for changing admission grades to numeric values.
+    international = ifelse(international == 1, "Yes", "No"),
+    
+    #semester grades were read in as text, so convert to numeric
+    curricular_units_1st_sem_grade = as.numeric(curricular_units_1st_sem_grade),
+    curricular_units_2nd_sem_grade = as.numeric(curricular_units_2nd_sem_grade),
+    
+    #economic indicators were also read in as text
+    unemployment_rate = as.numeric(unemployment_rate),
+    inflation_rate    = as.numeric(inflation_rate),
+    gdp               = as.numeric(gdp),
     
     target = factor(target, levels = c("Dropout" , "Enrolled" , "Graduate"))
   )
-```
 
 glimpse(students)
+```
+
+```{r eval = FALSE}
+write_rds(students,"data/students")
+```
+
+```{r}
+students <- read_rds("data/students")
+glimpse(students)
+```
 
 ## Exploratory Data Analysis
 
-```{r echo = TRUE}
+```{r echo = FALSE}
 #Response Variable Summary 
 ggplot(students, mapping = aes(x = target, fill = target)) +
   geom_bar() +
@@ -177,9 +213,10 @@ ggplot(students, mapping = aes(x = target, fill = target)) +
     fill = "Outcome"
   )
 ```
+
 The distribution shows that there is more students who have graduated than any other category. But it also should be pointed out that dropout is the second highest count of the three outcomes.
 
-```{r echo = TRUE}
+```{r echo = FALSE}
 #Numerical Variable Summary 
 students |>
   summarize(Min = min(admission_grade),
@@ -198,30 +235,35 @@ ggplot(students, mapping = aes(x = admission_grade)) +
   )
 ```
 
-The distribution for admission grades, shows a slight right skew with a unimodal shape, very few students received a GPA close to a 4.0 with the highest being a 3.8. While most students tend to land in the 2.5 range for GPA, the IQR was 0.338 with a SD of 0.289.
+The distribution for admission grades, shows a slight right skew with a unimodal shape, very few students received a GPA close to a 4.0 with the highest being a 3.8. While most students have a median value of 2.522 range for GPA, the IQR is 0.338 and this standard deviation is 0.289.
 
-```{r echo = TRUE}
+```{r echo = FALSE}
 #Numerical Variable Summary 
 students |>
   summarize(Min = min(age_at_enrollment),
             Max = max(age_at_enrollment),
             Median = median(age_at_enrollment),
             SD = sd(age_at_enrollment), #Text book for finding SQ
-            IQR = IQR(age_at_enrollment) #Text book for finding IQR
+            IQR = IQR(age_at_enrollment), #Text book for finding IQR
+            Mean = mean(age_at_enrollment)
             )
 
 ggplot(students, aes(x = age_at_enrollment)) +
   geom_boxplot(fill = "brown") +
   labs(
-    title = "Boxplot of Students Age",
+    title = "Distribution of Student Age",
     x = "Age of Enrollment"
+  ) +
+  theme(
+    axis.ticks.y = element_blank(),
+    axis.text.y = element_blank()
   )
 ```
-This distribution is shows that most students tend to be around age 20, with a right skew indicating that there are older students enrolloing in higher education skewing the mean value. 
+
+This distribution is shows that the typical median student age is 20 years, with a right skew indicating that there are older students enrolling in higher education skewing the mean value to be 23.26. 
 
 
-
-```{r echo = TRUE}
+```{r echo = FALSE}
 #Categorical Predictor 
 ggplot(students, aes(x = tuition_fees_up_to_date, fill = tuition_fees_up_to_date)) +
   geom_bar()+
@@ -233,9 +275,9 @@ ggplot(students, aes(x = tuition_fees_up_to_date, fill = tuition_fees_up_to_date
   )
 ```
 
-The distribution indicates that there are a significant amount of students that have paid there tuition fee on time. Which can help us later determine if there is a correlation between the amount of students being able to pay for tuition on time has any relation with remaining in higher education. Since there is a higher amount of students who have graduated, this may be something to further investigate.
+The distribution indicates that there are a significant amount of students that have paid there tuition fee on time. Which can help us later determine if a student is being able to pay for tuition on time has any association with remaining in higher education. Since there is a higher amount of students who have graduated, this may be something to further investigate.
 
-```{r echo = TRUE}
+```{r echo = FALSE}
 #Target vs. admission grade
 ggplot(students, aes(y = target, x = admission_grade, fill = target)) +
   geom_boxplot() +
@@ -243,24 +285,30 @@ ggplot(students, aes(y = target, x = admission_grade, fill = target)) +
     title = "Admission Grade by Student's Outcome",
     y = "Outcome Status",
     x = "Admission Grade (4.0 Scale)"
+  ) +
+  theme(
+    legend.position = "none"
   )
 ```
 
-When examining the box plots we can see that all of the outcome have a skew towards the right indicating that the there are a few outlier students with higher GPA's skewing the admissions grade. An interesting note we can examine is that the GPA for students who dropped out compared to students who either stayed enrolled or gradated does not have a significant GPA difference. This could indicate that there many be another variable affecting the enrollment of students instead simply GPA. Although it should be noted that the dropout category does have a higher distribution of low GPA's.
+When examining the box plots we can see that all of the outcome have a skew towards the right indicating that the there are a few outlier students with higher GPA's skewing the admissions grade. An interesting note we can examine is that the GPA for students who dropped out compared to students who either stayed enrolled or gradated does not have a significant GPA difference. This could indicate that there many be another variable affecting the enrollment of students instead simply GPA. 
 
-```{r echo = TRUE}
+```{r echo = FALSE}
 ggplot(students, aes(y = target, x = age_at_enrollment, fill = target)) +
   geom_boxplot() +
   labs(
     title = "Distribution of Age of Enrollment by Student's Outcome",
     y = "Outcome",
     x = "Age Enrollment in Yrs."
+  ) +
+  theme(
+    legend.position = "none"
   )
 ```
 
  Age of enrollment was another demographic that needed to be examined to see any if there was any correlation between age and outcome. When examining the box plots we can see that those who graduated and stayed enrolled tended to be younger in age than those who dropout. Although we can also see that the 25th and 75th percentiles for the graduated and enrolled are significantly smaller than the dropouts. The max and min of the graduated and enrolled have a very short margin compared to dropouts with a median very close to the 25th percentile.
 
-```{r echo = TRUE}
+```{r echo = FALSE}
 ggplot(students, aes(y = tuition_fees_up_to_date, fill = target)) +
   geom_bar() +
   labs(
@@ -271,3 +319,90 @@ ggplot(students, aes(y = tuition_fees_up_to_date, fill = target)) +
 ```
 
 We can see from the bar chat the distribution of students who have graduated and stayed enrolled in relation to paying student tuition on time. From this bar chat students who are able to pay for tution on time have a significantly higher distribution of staying enrolled and graduating compared to students who are not paying their tuition on time. This helps indicate that there may be a financial element that affects students ability to stay enrolled and or graduate from higher education.
+
+##logistical Regression
+
+In order to build a logistical regression model to help predict a students academic success only graduate or dropout are included for the prediction, enrolled variable has been filtered out, which removes 794 rows. The data was split into two groups one being the test data and the other being the train data. For the split the probability was set to 80% in order to train the machine logistical model to learn the relationship between the variables and the target that is being predicted. The test data will use the remaining 20% in order for the model to have a more simulated understanding of real world prediction. We will then fit and eliminate variables that do not aid in our prediction and test the models accuracy when applied to real world. For the logistical model all the variables were initially be added since there were no variables that stood out the should be filtered. The output of the model showed an AIC of 1420.282 which is expected due to the 37 variables that were included. Using the AIC backwards function several models were compared by slowing removing variables to find the model with the lowest AIC. From the elimination there are now only 16 variables with a new AIC of 1373.8 which is lower than our starting AIC in the full model of 1420.282 showing a improved and more accurate model. 
+
+
+
+```{r}
+students |>
+  count(target)
+```
+
+```{r}
+students <- students |>
+  filter(!is.na(target)) |>
+  mutate(target = factor(target, levels = c("Graduate" , "Dropout")),
+                         target = as.factor(target))
+```
+
+
+```{r}
+set.seed(1234)
+students_split <- initial_split(students, prop = 0.80) 
+
+train_data <- training(students_split)
+test_data <- testing(students_split)
+```
+
+
+
+```{r eval = FALSE}
+student_full_lg <- glm( target ~ ., data = train_data, family = "binomial")
+
+tidy(student_full_lg)
+glance(student_full_lg)
+```
+
+Eliminating columns from regression model using AIC().
+```{r eval = FALSE}
+#library(MASS)
+
+student_step <- stepAIC(student_full_lg, direction = "backward")
+tidy(student_step)
+
+glance(student_step)
+tidy(student_step)
+```
+
+Comparison Models 
+```{r}
+```
+
+Confusion Matrix 
+```{r eval = FALSE}
+library(caret)
+
+# Calculate predicted probability values
+student_pred <- predict(student_step, test_data, type = "response")
+#Set probability cut-off at 0.5
+student_num <- ifelse(student_pred > 0.5, "Graduate" , "Dropout")  
+
+# make classification values a factor with values 0 and 1
+student_num <-factor(student_num, levels = c("Dropout", "Graduate"))
+
+#Generate confusion matrix
+confusionMatrix(student_num, test_data$target, positive = "Graduate")
+```
+
+This is ROC (predicting prob. of graduate)
+```{r eval = FALSE}
+
+student_roc <- as_tibble(student_pred) |>
+  rename(pred = value)
+
+# Use bind columns to join the predicted values to the test data response values
+student_pred <- student_pred |>
+  bind_cols(test_data %>% select(variable, variable))
+
+# plot ROC curve
+student_pred |>
+  roc_curve(truth = type, pred, event_level = "second") |>
+  autoplot()
+
+# Calculate area under the ROC curve
+student_pred |>
+  roc_auc(truth = type, pred, event_level = "second")
+```
