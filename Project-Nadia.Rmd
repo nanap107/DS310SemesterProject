@@ -396,19 +396,18 @@ student_num <-factor(student_num, levels = c("Dropout", "Graduate"))
 confusionMatrix(student_num, test_data$target, positive = "Graduate")
 ```
 
-
+The curve plots the true positive rate of dropouts correctly predicted against the false positive rate. The diagonal line is random guessing. The closer the curve gets toward the top left, the better the model separates the two groups.
 
 ```{r eval = FALSE}
 
-student_roc <- as_tibble(student_pred) |>
-  rename(pred = value)
+student_roc <- tibble(truth = test_data$target, pred = student_pred)
 
-# plot ROC curve
-student_pred |>
-  roc_curve(truth = type, pred, event_level = "second") |>
+# ROC curve
+student_roc |>
+  roc_curve(truth = truth, pred, event_level = "second") |>
   autoplot()
 
-# Calculate area under the ROC curve
-student_pred |>
-  roc_auc(truth = type, pred, event_level = "second")
+# Area under the ROC curve
+student_roc |>
+  roc_auc(truth = truth, pred, event_level = "second")
 ```
