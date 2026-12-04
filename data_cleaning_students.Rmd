@@ -1,0 +1,163 @@
+---
+title: "data_cleaning_students"
+author: "Nadia Pressley"
+date: "2026-12-03"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+```{r include = TRUE}
+#Recoding and cleaning data
+students <- data |>
+  clean_names() |> #Text Book for janitor package
+  mutate(
+    gender = case_when(
+      gender == "1" ~ "Male",
+      gender == "0" ~ "Female",
+      TRUE             ~ as.character(gender)
+    ),
+    
+    marital_status = case_when (
+      marital_status == 1 ~ "single",
+      marital_status == 2 ~ "married",
+      marital_status == 3 ~ "widower",
+      marital_status == 4 ~ "divorced",
+      marital_status == 5 ~ "facto union",
+      marital_status == 6 ~ "legally separated",
+      TRUE                  ~ as.character(marital_status)
+    ),
+    
+    #application mode grouped into broader categories
+    application_mode = case_when(
+      application_mode %in% c(1, 17, 18)         ~ "General Contingent",
+      application_mode %in% c(5, 16, 26, 27)     ~ "Special Contingent",
+      application_mode %in% c(2, 10)             ~ "Ordinance",
+      application_mode == 15                     ~ "International Student",
+      application_mode == 39                     ~ "Over 23 Years Old",
+      application_mode %in% c(7, 44, 53)         ~ "Previous Degree Holder",
+      application_mode %in% c(42, 43, 51, 57)    ~ "Transfer or Change of Course",
+      TRUE                                       ~ "Other"
+    ),
+    
+    #NEW: 0 = first choice ... 9 = last choice, so it stays numeric
+    application_order = as.integer(application_order),
+    
+    course = case_when(
+      course == 33   ~ "Biofuel Production Tech",
+      course == 171  ~ "Animation & Multimedia Design",
+      course == 8014 ~ "Social Service (evening)",
+      course == 9003 ~ "Agronomy",
+      course == 9070 ~ "Communication Design",
+      course == 9085 ~ "Veterinary Nursing",
+      course == 9119 ~ "Informatics Engineering",
+      course == 9130 ~ "Equiniculture",
+      course == 9147 ~ "Management",
+      course == 9238 ~ "Social Service",
+      course == 9254 ~ "Tourism",
+      course == 9500 ~ "Nursing",
+      course == 9556 ~ "Oral Hygiene",
+      course == 9670 ~ "Advertising & Marketing Mgmt",
+      course == 9773 ~ "Journalism & Communication",
+      course == 9853 ~ "Basic Education",
+      course == 9991 ~ "Management (evening)",
+      TRUE           ~ as.character(course)
+    ),
+    
+    daytime_evening_attendance = case_when(
+      daytime_evening_attendance == 1 ~ "Daytime",
+      daytime_evening_attendance == 0 ~ "Evening",
+      TRUE                            ~ as.character(daytime_evening_attendance)
+    ),
+    
+    previous_qualification = case_when(
+      previous_qualification %in% c(2, 3, 4, 5, 6, 40, 43) ~ "Higher Education",
+      previous_qualification %in% c(1, 9, 10, 12, 14, 15)  ~ "Secondary Education",
+      previous_qualification %in% c(39, 42)                ~ "Technical Education",
+      previous_qualification %in% c(19, 38)                ~ "Basic Education",
+      TRUE                                                 ~ NA
+    ),
+    
+    #stored as text in the raw data, so convert to numeric
+    previous_qualification_grade = as.numeric(previous_qualification_grade),
+    
+    # 1 = Portuguese, everything else grouped
+    nacionality = case_when(
+      nacionality == 1 ~ "Portuguese",
+      TRUE             ~ "Other"
+    ),
+    
+    mother_s_qualification = case_when(
+      mother_s_qualification %in% c(2, 3, 4, 5, 6, 40, 41, 42, 43, 44) ~ "Higher Education",
+      mother_s_qualification %in% c(1, 9, 10, 12, 14, 18, 22)          ~ "Secondary Education",
+      mother_s_qualification %in% c(11,26,27,38,29)                    ~ "Basic Education",
+      mother_s_qualification %in% c(19,29,30,34)                       ~ "Primary Education",
+      TRUE                                                             ~ "Other"
+    ),
+    
+    father_s_qualification = case_when(
+      father_s_qualification %in% c(2, 3, 4, 5, 6, 40, 41, 42, 43, 44) ~ "Higher Education",
+      father_s_qualification %in% c(1, 9, 10, 12, 14, 18, 22)          ~ "Secondary Education",
+      father_s_qualification %in% c(11,26,27,38,29)                    ~ "Basic Education",
+      father_s_qualification %in% c(19,29,30,34)                       ~ "Primary Education",
+      TRUE                                                             ~ "Other"
+    ),
+    
+    mother_s_occupation = case_when(
+      mother_s_occupation %in% c(1,2,3,122,123,124,131,132,134) ~"Professional or Managerial Work",
+      mother_s_occupation %in% c(4,5,141,143,144,151,152,153)   ~"Administration",
+      mother_s_occupation %in% c(6,7,8,171,173,175,192,193,194) ~"Manual Work",
+      mother_s_occupation %in% c(9,10,195)                      ~"Unskilled",
+      mother_s_occupation == 0                                  ~"Student",
+      TRUE                                                      ~"Other"
+    ),
+    
+    father_s_occupation = case_when(
+      father_s_occupation %in% c(1,2,3,122,123,124,131,132,134) ~"Professional or Managerial Work",
+      father_s_occupation %in% c(4,5,141,143,144,151,152,153)   ~"Administration",
+      father_s_occupation %in% c(6,7,8,171,173,175,192,193,194) ~"Manual Work",
+      father_s_occupation %in% c(9,10,195)                      ~"Unskilled",
+      father_s_occupation == 0                                  ~"Student",
+      TRUE                                                      ~"Other"
+    ),
+    
+    admission_grade = as.numeric(admission_grade) / 200 * 4.0, 
+    
+    #0 and 1 numbers switched to yes/no variables
+    displaced = ifelse(displaced == 1, "Yes", "No"),
+    
+    educational_special_needs = ifelse(
+      educational_special_needs == 1,  "Yes" , "No"
+    ),
+    
+    debtor = ifelse(debtor == 1, "Yes", "No"),
+    
+    tuition_fees_up_to_date = ifelse(
+      tuition_fees_up_to_date == 1,  "Yes" , "No" 
+    ),
+    
+    scholarship_holder = case_when(
+      scholarship_holder == 1  ~ "Yes" , 
+      scholarship_holder == 0  ~ "No",
+      TRUE                     ~ as.character(scholarship_holder)
+    ),
+    
+    international = ifelse(international == 1, "Yes", "No"),
+    
+    #semester grades were read in as text, so convert to numeric
+    curricular_units_1st_sem_grade = as.numeric(curricular_units_1st_sem_grade),
+    curricular_units_2nd_sem_grade = as.numeric(curricular_units_2nd_sem_grade),
+    
+    #economic indicators were also read in as text
+    unemployment_rate = as.numeric(unemployment_rate),
+    inflation_rate    = as.numeric(inflation_rate),
+    gdp               = as.numeric(gdp),
+    
+    target = factor(target, levels = c("Dropout" , "Enrolled" , "Graduate"))
+  )
+```
+
+

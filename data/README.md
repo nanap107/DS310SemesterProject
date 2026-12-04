@@ -1,6 +1,11 @@
 # DS210-Project-Proposal
 Place information on your datasest here
 
+Data Source: 
+
+Rows:
+Columns:
+
 | Variable                      |  Description
 |:----------------|:--------------------------------
 |`course`                     | Degree student is or was enrolled in

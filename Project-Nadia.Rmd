@@ -12,17 +12,12 @@ knitr::opts_chunk$set(echo = FALSE, message = TRUE, warning = FALSE)
 ```
 
 
-```{r include = TRUE}
-
+```{r echo=FALSE}
 library(tidyverse)
 library(janitor)
-library(tidymodels)
-library(MASS)
-library(caret)
-
 ```
 
-```{r eval = FALSE }
+```{r echo = FALSE }
 data <- read.csv2("data/data.csv") #Text Book for reading in european datasets.
 ```
 
@@ -39,7 +34,7 @@ The data set required some basic cleaning with such as re-coding gender from num
 
 glimpse(data)
 
-```{r include = TRUE, eval = FALSE}
+```{r include = FALSE, eval = FALSE}
 #Recoding and cleaning data
 students <- data |>
   clean_names() |> #Text Book for janitor package
@@ -322,7 +317,13 @@ We can see from the bar chat the distribution of students who have graduated and
 
 ##logistical Regression
 
-In order to build a logistical regression model to help predict a students academic success only graduate or dropout are included for the prediction, enrolled variable has been filtered out, which removes 794 rows. The data was split into two groups one being the test data and the other being the train data. For the split the probability was set to 80% in order to train the machine logistical model to learn the relationship between the variables and the target that is being predicted. The test data will use the remaining 20% in order for the model to have a more simulated understanding of real world prediction. We will then fit and eliminate variables that do not aid in our prediction and test the models accuracy when applied to real world. For the logistical model all the variables were initially be added since there were no variables that stood out the should be filtered. The output of the model showed an AIC of 1420.282 which is expected due to the 37 variables that were included. Using the AIC backwards function several models were compared by slowing removing variables to find the model with the lowest AIC. From the elimination there are now only 16 variables with a new AIC of 1373.8 which is lower than our starting AIC in the full model of 1420.282 showing a improved and more accurate model. 
+```{r}
+library(tidymodels)
+library(MASS)
+library(caret)
+```
+
+In order to build a logistical regression model to help predict a students academic success only graduate or dropout are included for the prediction, enrolled variable has been filtered out, which removes 794 rows. The data was split into two groups one being the test data and the other being the train data. For the split the probability was set to 80% in order to train the machine logistical model to learn the relationship between the variables and the target that is being predicted. The test data will use the remaining 20% in order for the model to have a more simulated understanding of real world prediction. We will then fit and eliminate variables that do not aid in our prediction and test the models accuracy when applied to real world. 
 
 
 
@@ -331,15 +332,16 @@ students |>
   count(target)
 ```
 
-```{r}
+```{r echo = FALSE}
 students <- students |>
   filter(!is.na(target)) |>
   mutate(target = factor(target, levels = c("Graduate" , "Dropout")),
                          target = as.factor(target))
 ```
 
+For the logistical model all the variables were initially be added since there were no variables that stood out the should be filtered. The output of the model showed an AIC of 1420.282 which is expected due to the 36 variables that were included. Using the AIC backwards function several models were compared by slowing removing variables to find the model with the lowest AIC. From the elimination there are now only 16 variables with a new AIC of 1373.8 which is lower than our starting AIC in the full model of 1420.282 showing a improved and more accurate model. 
 
-```{r}
+```{r echo = FALSE}
 set.seed(1234)
 students_split <- initial_split(students, prop = 0.80) 
 
@@ -349,31 +351,39 @@ test_data <- testing(students_split)
 
 
 
-```{r eval = FALSE}
+```{r echo = FALSE}
 student_full_lg <- glm( target ~ ., data = train_data, family = "binomial")
 
 tidy(student_full_lg)
 glance(student_full_lg)
 ```
 
-Eliminating columns from regression model using AIC().
-```{r eval = FALSE}
-#library(MASS)
+```{r echo=FALSE}
+library(MASS)
 
 student_step <- stepAIC(student_full_lg, direction = "backward")
 tidy(student_step)
-
 glance(student_step)
-tidy(student_step)
 ```
 
-Comparison Models 
+The logistical model shows use that serveral factors played into students graduating. The factors that stand out the most are Debotor status, tutition fee up to date, scholarship holder, and gender. Students how have debt show a 3 times higher chance of not graduating out compared to those without. Tuition fees show there is an 94.7% lower chance of dropping out compared to those with, and scholarship holders had 40.8% lower odds of than non-scholarship holders of graduating. Lastly gender played a role in graduating rates with male students 1.66 times more likely to dropout compared to female students.
+
 ```{r}
+summary(student_step)
 ```
 
-Confusion Matrix 
+
 ```{r eval = FALSE}
-library(caret)
+write_rds(student_step,"data/students_step")
+```
+
+```{r}
+student_step <- read_rds("data/students_step")
+```
+
+When examining the confusion matrix we can see the accuracy of the model is only 7.44%. With only 11 students being accurately being predicted for graduating and predicting that 244 students graduated when they actual dropped out. The sensitivity level predicts that the model can only identify 2.5% of students that will graduate. Overall the logistical regression model is not a good fit to predict a students academic success of graduation.
+
+```{r echo = FALSE}
 
 # Calculate predicted probability values
 student_pred <- predict(student_step, test_data, type = "response")
@@ -389,6 +399,7 @@ confusionMatrix(student_num, test_data$target, positive = "Graduate")
 
 This is ROC (predicting prob. of graduate)
 ```{r eval = FALSE}
+library(caret)
 
 student_roc <- as_tibble(student_pred) |>
   rename(pred = value)

@@ -398,54 +398,7 @@ display: none;
 ## 
 ## The following objects are masked from &#39;package:stats&#39;:
 ## 
-##     chisq.test, fisher.test
-## 
-## 
-## ── Attaching packages ────────────────────────────────────── tidymodels 1.5.0 ──
-## 
-## ✔ broom        1.0.13     ✔ rsample      1.3.2 
-## ✔ dials        1.4.5      ✔ tailor       0.1.0 
-## ✔ infer        1.1.0      ✔ tune         2.1.0 
-## ✔ modeldata    1.6.0      ✔ workflows    1.3.0 
-## ✔ parsnip      1.7.0      ✔ workflowsets 1.1.1 
-## ✔ recipes      1.4.0      ✔ yardstick    1.5.0 
-## 
-## ── Conflicts ───────────────────────────────────────── tidymodels_conflicts() ──
-## ✖ scales::discard() masks purrr::discard()
-## ✖ dplyr::filter()   masks stats::filter()
-## ✖ recipes::fixed()  masks stringr::fixed()
-## ✖ dplyr::lag()      masks stats::lag()
-## ✖ yardstick::spec() masks readr::spec()
-## ✖ recipes::step()   masks stats::step()
-## 
-## 
-## Attaching package: &#39;MASS&#39;
-## 
-## 
-## The following object is masked from &#39;package:dplyr&#39;:
-## 
-##     select
-## 
-## 
-## Loading required package: lattice
-## 
-## 
-## Attaching package: &#39;caret&#39;
-## 
-## 
-## The following objects are masked from &#39;package:yardstick&#39;:
-## 
-##     precision, recall, sensitivity, specificity
-## 
-## 
-## The following object is masked from &#39;package:rsample&#39;:
-## 
-##     calibration
-## 
-## 
-## The following object is masked from &#39;package:purrr&#39;:
-## 
-##     lift</code></pre>
+##     chisq.test, fisher.test</code></pre>
 <div id="introduction" class="section level2">
 <h2>Introduction</h2>
 <p>This data set explores the different demographics of students in
@@ -592,6 +545,37 @@ time. This helps indicate that there may be a financial element that
 affects students ability to stay enrolled and or graduate from higher
 education.</p>
 <p>##logistical Regression</p>
+<pre><code>## ── Attaching packages ────────────────────────────────────── tidymodels 1.5.0 ──</code></pre>
+<pre><code>## ✔ broom        1.0.13     ✔ rsample      1.3.2 
+## ✔ dials        1.4.5      ✔ tailor       0.1.0 
+## ✔ infer        1.1.0      ✔ tune         2.1.0 
+## ✔ modeldata    1.6.0      ✔ workflows    1.3.0 
+## ✔ parsnip      1.7.0      ✔ workflowsets 1.1.1 
+## ✔ recipes      1.4.0      ✔ yardstick    1.5.0</code></pre>
+<pre><code>## ── Conflicts ───────────────────────────────────────── tidymodels_conflicts() ──
+## ✖ scales::discard() masks purrr::discard()
+## ✖ dplyr::filter()   masks stats::filter()
+## ✖ recipes::fixed()  masks stringr::fixed()
+## ✖ dplyr::lag()      masks stats::lag()
+## ✖ yardstick::spec() masks readr::spec()
+## ✖ recipes::step()   masks stats::step()</code></pre>
+<pre><code>## 
+## Attaching package: &#39;MASS&#39;</code></pre>
+<pre><code>## The following object is masked from &#39;package:dplyr&#39;:
+## 
+##     select</code></pre>
+<pre><code>## Loading required package: lattice</code></pre>
+<pre><code>## 
+## Attaching package: &#39;caret&#39;</code></pre>
+<pre><code>## The following objects are masked from &#39;package:yardstick&#39;:
+## 
+##     precision, recall, sensitivity, specificity</code></pre>
+<pre><code>## The following object is masked from &#39;package:rsample&#39;:
+## 
+##     calibration</code></pre>
+<pre><code>## The following object is masked from &#39;package:purrr&#39;:
+## 
+##     lift</code></pre>
 <p>In order to build a logistical regression model to help predict a
 students academic success only graduate or dropout are included for the
 prediction, enrolled variable has been filtered out, which removes 794
@@ -602,22 +586,980 @@ between the variables and the target that is being predicted. The test
 data will use the remaining 20% in order for the model to have a more
 simulated understanding of real world prediction. We will then fit and
 eliminate variables that do not aid in our prediction and test the
-models accuracy when applied to real world. For the logistical model all
-the variables were initially be added since there were no variables that
-stood out the should be filtered. The output of the model showed an AIC
-of 1420.282 which is expected due to the 37 variables that were
-included. Using the AIC backwards function several models were compared
-by slowing removing variables to find the model with the lowest AIC.
-From the elimination there are now only 16 variables with a new AIC of
-1373.8 which is lower than our starting AIC in the full model of
-1420.282 showing a improved and more accurate model.</p>
+models accuracy when applied to real world.</p>
 <pre><code>##     target    n
 ## 1  Dropout 1421
 ## 2 Enrolled  794
 ## 3 Graduate 2209</code></pre>
-<p>Eliminating columns from regression model using AIC().</p>
-<p>Comparison Models</p>
-<p>Confusion Matrix</p>
+<p>For the logistical model all the variables were initially be added
+since there were no variables that stood out the should be filtered. The
+output of the model showed an AIC of 1420.282 which is expected due to
+the 36 variables that were included. Using the AIC backwards function
+several models were compared by slowing removing variables to find the
+model with the lowest AIC. From the elimination there are now only 16
+variables with a new AIC of 1373.8 which is lower than our starting AIC
+in the full model of 1420.282 showing a improved and more accurate
+model.</p>
+<pre><code>## # A tibble: 77 × 5
+##    term                                   estimate std.error statistic p.value
+##    &lt;chr&gt;                                     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;
+##  1 (Intercept)                              1.02       1.69    0.600    0.548 
+##  2 marital_statusfacto union               -0.664      1.08   -0.617    0.537 
+##  3 marital_statuslegally separated          0.206      4.35    0.0474   0.962 
+##  4 marital_statusmarried                    0.445      0.651   0.683    0.495 
+##  5 marital_statussingle                     0.180      0.650   0.277    0.782 
+##  6 marital_statuswidower                   11.6     1455.      0.00797  0.994 
+##  7 application_modeInternational Student   -2.09       1.22   -1.72     0.0862
+##  8 application_modeOrdinance               -0.0982     1.67   -0.0589   0.953 
+##  9 application_modeOver 23 Years Old        0.395      0.327   1.21     0.227 
+## 10 application_modePrevious Degree Holder  -0.925      0.601  -1.54     0.124 
+## # ℹ 67 more rows</code></pre>
+<pre><code>## # A tibble: 1 × 8
+##   null.deviance df.null logLik   AIC   BIC deviance df.residual  nobs
+##           &lt;dbl&gt;   &lt;int&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;       &lt;int&gt; &lt;int&gt;
+## 1         3880.    2895  -610. 1369. 1817.    1219.        2821  2896</code></pre>
+<pre><code>## Start:  AIC=1369.13
+## target ~ marital_status + application_mode + application_order + 
+##     course + daytime_evening_attendance + previous_qualification + 
+##     previous_qualification_grade + nacionality + mother_s_qualification + 
+##     father_s_qualification + mother_s_occupation + father_s_occupation + 
+##     admission_grade + displaced + educational_special_needs + 
+##     debtor + tuition_fees_up_to_date + gender + scholarship_holder + 
+##     age_at_enrollment + international + curricular_units_1st_sem_credited + 
+##     curricular_units_1st_sem_enrolled + curricular_units_1st_sem_evaluations + 
+##     curricular_units_1st_sem_approved + curricular_units_1st_sem_grade + 
+##     curricular_units_1st_sem_without_evaluations + curricular_units_2nd_sem_credited + 
+##     curricular_units_2nd_sem_enrolled + curricular_units_2nd_sem_evaluations + 
+##     curricular_units_2nd_sem_approved + curricular_units_2nd_sem_grade + 
+##     curricular_units_2nd_sem_without_evaluations + unemployment_rate + 
+##     inflation_rate + gdp
+## 
+## 
+## Step:  AIC=1369.13
+## target ~ marital_status + application_mode + application_order + 
+##     course + daytime_evening_attendance + previous_qualification + 
+##     previous_qualification_grade + nacionality + mother_s_qualification + 
+##     father_s_qualification + mother_s_occupation + father_s_occupation + 
+##     admission_grade + displaced + educational_special_needs + 
+##     debtor + tuition_fees_up_to_date + gender + scholarship_holder + 
+##     age_at_enrollment + curricular_units_1st_sem_credited + curricular_units_1st_sem_enrolled + 
+##     curricular_units_1st_sem_evaluations + curricular_units_1st_sem_approved + 
+##     curricular_units_1st_sem_grade + curricular_units_1st_sem_without_evaluations + 
+##     curricular_units_2nd_sem_credited + curricular_units_2nd_sem_enrolled + 
+##     curricular_units_2nd_sem_evaluations + curricular_units_2nd_sem_approved + 
+##     curricular_units_2nd_sem_grade + curricular_units_2nd_sem_without_evaluations + 
+##     unemployment_rate + inflation_rate + gdp
+## 
+## 
+## Step:  AIC=1369.13
+## target ~ marital_status + application_mode + application_order + 
+##     course + previous_qualification + previous_qualification_grade + 
+##     nacionality + mother_s_qualification + father_s_qualification + 
+##     mother_s_occupation + father_s_occupation + admission_grade + 
+##     displaced + educational_special_needs + debtor + tuition_fees_up_to_date + 
+##     gender + scholarship_holder + age_at_enrollment + curricular_units_1st_sem_credited + 
+##     curricular_units_1st_sem_enrolled + curricular_units_1st_sem_evaluations + 
+##     curricular_units_1st_sem_approved + curricular_units_1st_sem_grade + 
+##     curricular_units_1st_sem_without_evaluations + curricular_units_2nd_sem_credited + 
+##     curricular_units_2nd_sem_enrolled + curricular_units_2nd_sem_evaluations + 
+##     curricular_units_2nd_sem_approved + curricular_units_2nd_sem_grade + 
+##     curricular_units_2nd_sem_without_evaluations + unemployment_rate + 
+##     inflation_rate + gdp
+## 
+##                                                Df Deviance    AIC
+## - marital_status                                5   1221.0 1361.0
+## - father_s_occupation                           5   1221.8 1361.8
+## - mother_s_qualification                        4   1220.6 1362.6
+## - father_s_qualification                        4   1221.0 1363.0
+## - mother_s_occupation                           5   1225.3 1365.3
+## - curricular_units_1st_sem_evaluations          1   1219.2 1367.2
+## - educational_special_needs                     1   1219.2 1367.2
+## - nacionality                                   1   1219.3 1367.3
+## - application_order                             1   1219.5 1367.5
+## - admission_grade                               1   1219.6 1367.6
+## - gdp                                           1   1219.6 1367.6
+## - application_mode                              6   1229.7 1367.7
+## - curricular_units_1st_sem_grade                1   1219.7 1367.7
+## - previous_qualification_grade                  1   1219.7 1367.7
+## - curricular_units_1st_sem_without_evaluations  1   1220.2 1368.2
+## - curricular_units_2nd_sem_evaluations          1   1220.2 1368.2
+## - inflation_rate                                1   1220.7 1368.7
+## - age_at_enrollment                             1   1220.8 1368.8
+## - curricular_units_2nd_sem_credited             1   1220.8 1368.8
+## &lt;none&gt;                                              1219.1 1369.1
+## - previous_qualification                        3   1225.1 1369.1
+## - curricular_units_1st_sem_enrolled             1   1221.3 1369.3
+## - displaced                                     1   1221.6 1369.6
+## - curricular_units_1st_sem_credited             1   1222.0 1370.0
+## - curricular_units_2nd_sem_grade                1   1224.2 1372.2
+## - scholarship_holder                            1   1224.2 1372.2
+## - curricular_units_2nd_sem_without_evaluations  1   1225.5 1373.5
+## - gender                                        1   1226.6 1374.6
+## - unemployment_rate                             1   1233.0 1381.0
+## - debtor                                        1   1235.1 1383.1
+## - curricular_units_2nd_sem_enrolled             1   1235.3 1383.3
+## - curricular_units_1st_sem_approved             1   1256.0 1404.0
+## - course                                       16   1311.2 1429.2
+## - tuition_fees_up_to_date                       1   1304.1 1452.1
+## - curricular_units_2nd_sem_approved             1   1377.0 1525.0
+## 
+## Step:  AIC=1361.04
+## target ~ application_mode + application_order + course + previous_qualification + 
+##     previous_qualification_grade + nacionality + mother_s_qualification + 
+##     father_s_qualification + mother_s_occupation + father_s_occupation + 
+##     admission_grade + displaced + educational_special_needs + 
+##     debtor + tuition_fees_up_to_date + gender + scholarship_holder + 
+##     age_at_enrollment + curricular_units_1st_sem_credited + curricular_units_1st_sem_enrolled + 
+##     curricular_units_1st_sem_evaluations + curricular_units_1st_sem_approved + 
+##     curricular_units_1st_sem_grade + curricular_units_1st_sem_without_evaluations + 
+##     curricular_units_2nd_sem_credited + curricular_units_2nd_sem_enrolled + 
+##     curricular_units_2nd_sem_evaluations + curricular_units_2nd_sem_approved + 
+##     curricular_units_2nd_sem_grade + curricular_units_2nd_sem_without_evaluations + 
+##     unemployment_rate + inflation_rate + gdp
+## 
+##                                                Df Deviance    AIC
+## - father_s_occupation                           5   1223.8 1353.8
+## - mother_s_qualification                        4   1222.5 1354.5
+## - father_s_qualification                        4   1222.9 1354.9
+## - mother_s_occupation                           5   1227.3 1357.3
+## - curricular_units_1st_sem_evaluations          1   1221.1 1359.1
+## - educational_special_needs                     1   1221.1 1359.1
+## - nacionality                                   1   1221.2 1359.2
+## - admission_grade                               1   1221.4 1359.4
+## - application_order                             1   1221.4 1359.4
+## - gdp                                           1   1221.5 1359.5
+## - previous_qualification_grade                  1   1221.6 1359.6
+## - curricular_units_1st_sem_grade                1   1221.6 1359.6
+## - application_mode                              6   1231.7 1359.7
+## - curricular_units_1st_sem_without_evaluations  1   1222.0 1360.0
+## - curricular_units_2nd_sem_evaluations          1   1222.2 1360.2
+## - inflation_rate                                1   1222.7 1360.7
+## - curricular_units_2nd_sem_credited             1   1222.7 1360.7
+## - previous_qualification                        3   1227.0 1361.0
+## &lt;none&gt;                                              1221.0 1361.0
+## - curricular_units_1st_sem_enrolled             1   1223.4 1361.4
+## - displaced                                     1   1223.7 1361.7
+## - curricular_units_1st_sem_credited             1   1223.8 1361.8
+## - age_at_enrollment                             1   1224.0 1362.0
+## - curricular_units_2nd_sem_grade                1   1226.2 1364.2
+## - scholarship_holder                            1   1226.3 1364.3
+## - curricular_units_2nd_sem_without_evaluations  1   1227.6 1365.6
+## - gender                                        1   1228.7 1366.7
+## - unemployment_rate                             1   1234.8 1372.8
+## - curricular_units_2nd_sem_enrolled             1   1236.7 1374.7
+## - debtor                                        1   1237.0 1375.0
+## - curricular_units_1st_sem_approved             1   1258.4 1396.4
+## - course                                       16   1312.4 1420.4
+## - tuition_fees_up_to_date                       1   1305.8 1443.8
+## - curricular_units_2nd_sem_approved             1   1377.5 1515.5
+## 
+## Step:  AIC=1353.76
+## target ~ application_mode + application_order + course + previous_qualification + 
+##     previous_qualification_grade + nacionality + mother_s_qualification + 
+##     father_s_qualification + mother_s_occupation + admission_grade + 
+##     displaced + educational_special_needs + debtor + tuition_fees_up_to_date + 
+##     gender + scholarship_holder + age_at_enrollment + curricular_units_1st_sem_credited + 
+##     curricular_units_1st_sem_enrolled + curricular_units_1st_sem_evaluations + 
+##     curricular_units_1st_sem_approved + curricular_units_1st_sem_grade + 
+##     curricular_units_1st_sem_without_evaluations + curricular_units_2nd_sem_credited + 
+##     curricular_units_2nd_sem_enrolled + curricular_units_2nd_sem_evaluations + 
+##     curricular_units_2nd_sem_approved + curricular_units_2nd_sem_grade + 
+##     curricular_units_2nd_sem_without_evaluations + unemployment_rate + 
+##     inflation_rate + gdp
+## 
+##                                                Df Deviance    AIC
+## - mother_s_qualification                        4   1225.2 1347.2
+## - father_s_qualification                        4   1226.0 1348.0
+## - mother_s_occupation                           5   1231.2 1351.2
+## - curricular_units_1st_sem_evaluations          1   1223.8 1351.8
+## - educational_special_needs                     1   1223.9 1351.9
+## - nacionality                                   1   1224.0 1352.0
+## - admission_grade                               1   1224.1 1352.1
+## - gdp                                           1   1224.2 1352.2
+## - previous_qualification_grade                  1   1224.2 1352.2
+## - application_order                             1   1224.2 1352.2
+## - curricular_units_1st_sem_grade                1   1224.3 1352.3
+## - application_mode                              6   1234.3 1352.3
+## - curricular_units_1st_sem_without_evaluations  1   1224.8 1352.8
+## - curricular_units_2nd_sem_evaluations          1   1224.8 1352.8
+## - inflation_rate                                1   1225.3 1353.3
+## - curricular_units_2nd_sem_credited             1   1225.5 1353.5
+## - previous_qualification                        3   1229.7 1353.7
+## &lt;none&gt;                                              1223.8 1353.8
+## - displaced                                     1   1226.1 1354.1
+## - curricular_units_1st_sem_credited             1   1226.3 1354.3
+## - curricular_units_1st_sem_enrolled             1   1226.5 1354.5
+## - age_at_enrollment                             1   1226.8 1354.8
+## - curricular_units_2nd_sem_grade                1   1228.9 1356.9
+## - scholarship_holder                            1   1229.3 1357.3
+## - curricular_units_2nd_sem_without_evaluations  1   1230.8 1358.8
+## - gender                                        1   1231.5 1359.5
+## - unemployment_rate                             1   1237.5 1365.5
+## - curricular_units_2nd_sem_enrolled             1   1239.0 1367.0
+## - debtor                                        1   1240.6 1368.6
+## - curricular_units_1st_sem_approved             1   1261.4 1389.4
+## - course                                       16   1314.6 1412.6
+## - tuition_fees_up_to_date                       1   1307.9 1435.9
+## - curricular_units_2nd_sem_approved             1   1380.9 1508.9
+## 
+## Step:  AIC=1347.15
+## target ~ application_mode + application_order + course + previous_qualification + 
+##     previous_qualification_grade + nacionality + father_s_qualification + 
+##     mother_s_occupation + admission_grade + displaced + educational_special_needs + 
+##     debtor + tuition_fees_up_to_date + gender + scholarship_holder + 
+##     age_at_enrollment + curricular_units_1st_sem_credited + curricular_units_1st_sem_enrolled + 
+##     curricular_units_1st_sem_evaluations + curricular_units_1st_sem_approved + 
+##     curricular_units_1st_sem_grade + curricular_units_1st_sem_without_evaluations + 
+##     curricular_units_2nd_sem_credited + curricular_units_2nd_sem_enrolled + 
+##     curricular_units_2nd_sem_evaluations + curricular_units_2nd_sem_approved + 
+##     curricular_units_2nd_sem_grade + curricular_units_2nd_sem_without_evaluations + 
+##     unemployment_rate + inflation_rate + gdp
+## 
+##                                                Df Deviance    AIC
+## - father_s_qualification                        4   1227.8 1341.8
+## - mother_s_occupation                           5   1232.5 1344.5
+## - curricular_units_1st_sem_evaluations          1   1225.2 1345.2
+## - educational_special_needs                     1   1225.4 1345.4
+## - nacionality                                   1   1225.4 1345.4
+## - admission_grade                               1   1225.5 1345.5
+## - previous_qualification_grade                  1   1225.5 1345.5
+## - gdp                                           1   1225.5 1345.5
+## - application_order                             1   1225.5 1345.5
+## - application_mode                              6   1235.6 1345.6
+## - curricular_units_1st_sem_grade                1   1225.7 1345.7
+## - curricular_units_1st_sem_without_evaluations  1   1226.0 1346.0
+## - curricular_units_2nd_sem_evaluations          1   1226.2 1346.2
+## - inflation_rate                                1   1226.6 1346.6
+## - curricular_units_2nd_sem_credited             1   1227.0 1347.0
+## &lt;none&gt;                                              1225.2 1347.2
+## - previous_qualification                        3   1231.2 1347.2
+## - displaced                                     1   1227.5 1347.5
+## - curricular_units_1st_sem_credited             1   1227.5 1347.5
+## - curricular_units_1st_sem_enrolled             1   1228.0 1348.0
+## - age_at_enrollment                             1   1228.4 1348.4
+## - curricular_units_2nd_sem_grade                1   1230.2 1350.2
+## - scholarship_holder                            1   1230.7 1350.7
+## - curricular_units_2nd_sem_without_evaluations  1   1232.5 1352.5
+## - gender                                        1   1233.0 1353.0
+## - unemployment_rate                             1   1238.8 1358.8
+## - curricular_units_2nd_sem_enrolled             1   1240.1 1360.1
+## - debtor                                        1   1242.0 1362.0
+## - curricular_units_1st_sem_approved             1   1263.1 1383.1
+## - course                                       16   1316.0 1406.0
+## - tuition_fees_up_to_date                       1   1310.3 1430.3
+## - curricular_units_2nd_sem_approved             1   1382.7 1502.7
+## 
+## Step:  AIC=1341.83
+## target ~ application_mode + application_order + course + previous_qualification + 
+##     previous_qualification_grade + nacionality + mother_s_occupation + 
+##     admission_grade + displaced + educational_special_needs + 
+##     debtor + tuition_fees_up_to_date + gender + scholarship_holder + 
+##     age_at_enrollment + curricular_units_1st_sem_credited + curricular_units_1st_sem_enrolled + 
+##     curricular_units_1st_sem_evaluations + curricular_units_1st_sem_approved + 
+##     curricular_units_1st_sem_grade + curricular_units_1st_sem_without_evaluations + 
+##     curricular_units_2nd_sem_credited + curricular_units_2nd_sem_enrolled + 
+##     curricular_units_2nd_sem_evaluations + curricular_units_2nd_sem_approved + 
+##     curricular_units_2nd_sem_grade + curricular_units_2nd_sem_without_evaluations + 
+##     unemployment_rate + inflation_rate + gdp
+## 
+##                                                Df Deviance    AIC
+## - mother_s_occupation                           5   1235.5 1339.5
+## - curricular_units_1st_sem_evaluations          1   1227.9 1339.9
+## - nacionality                                   1   1228.0 1340.0
+## - educational_special_needs                     1   1228.0 1340.0
+## - admission_grade                               1   1228.0 1340.0
+## - application_mode                              6   1238.1 1340.1
+## - gdp                                           1   1228.2 1340.2
+## - previous_qualification_grade                  1   1228.2 1340.2
+## - application_order                             1   1228.3 1340.3
+## - curricular_units_1st_sem_grade                1   1228.3 1340.3
+## - curricular_units_1st_sem_without_evaluations  1   1228.7 1340.7
+## - curricular_units_2nd_sem_evaluations          1   1228.8 1340.8
+## - inflation_rate                                1   1229.4 1341.4
+## - curricular_units_2nd_sem_credited             1   1229.6 1341.6
+## &lt;none&gt;                                              1227.8 1341.8
+## - previous_qualification                        3   1234.0 1342.0
+## - curricular_units_1st_sem_credited             1   1230.2 1342.2
+## - displaced                                     1   1230.2 1342.2
+## - curricular_units_1st_sem_enrolled             1   1230.5 1342.5
+## - age_at_enrollment                             1   1230.6 1342.6
+## - curricular_units_2nd_sem_grade                1   1232.8 1344.8
+## - scholarship_holder                            1   1233.7 1345.7
+## - curricular_units_2nd_sem_without_evaluations  1   1235.0 1347.0
+## - gender                                        1   1236.7 1348.7
+## - unemployment_rate                             1   1242.4 1354.4
+## - curricular_units_2nd_sem_enrolled             1   1243.2 1355.2
+## - debtor                                        1   1245.0 1357.0
+## - curricular_units_1st_sem_approved             1   1265.6 1377.6
+## - course                                       16   1317.7 1399.7
+## - tuition_fees_up_to_date                       1   1314.6 1426.6
+## - curricular_units_2nd_sem_approved             1   1385.8 1497.8
+## 
+## Step:  AIC=1339.45
+## target ~ application_mode + application_order + course + previous_qualification + 
+##     previous_qualification_grade + nacionality + admission_grade + 
+##     displaced + educational_special_needs + debtor + tuition_fees_up_to_date + 
+##     gender + scholarship_holder + age_at_enrollment + curricular_units_1st_sem_credited + 
+##     curricular_units_1st_sem_enrolled + curricular_units_1st_sem_evaluations + 
+##     curricular_units_1st_sem_approved + curricular_units_1st_sem_grade + 
+##     curricular_units_1st_sem_without_evaluations + curricular_units_2nd_sem_credited + 
+##     curricular_units_2nd_sem_enrolled + curricular_units_2nd_sem_evaluations + 
+##     curricular_units_2nd_sem_approved + curricular_units_2nd_sem_grade + 
+##     curricular_units_2nd_sem_without_evaluations + unemployment_rate + 
+##     inflation_rate + gdp
+## 
+##                                                Df Deviance    AIC
+## - curricular_units_1st_sem_evaluations          1   1235.5 1337.5
+## - nacionality                                   1   1235.6 1337.6
+## - admission_grade                               1   1235.6 1337.6
+## - gdp                                           1   1235.7 1337.7
+## - educational_special_needs                     1   1235.7 1337.7
+## - application_order                             1   1235.8 1337.8
+## - previous_qualification_grade                  1   1235.8 1337.8
+## - curricular_units_1st_sem_grade                1   1235.9 1337.9
+## - application_mode                              6   1246.2 1338.2
+## - curricular_units_1st_sem_without_evaluations  1   1236.4 1338.4
+## - curricular_units_2nd_sem_evaluations          1   1236.5 1338.5
+## - inflation_rate                                1   1236.7 1338.7
+## - curricular_units_2nd_sem_credited             1   1237.1 1339.1
+## - curricular_units_1st_sem_enrolled             1   1237.4 1339.4
+## &lt;none&gt;                                              1235.5 1339.5
+## - displaced                                     1   1237.9 1339.9
+## - previous_qualification                        3   1242.0 1340.0
+## - age_at_enrollment                             1   1238.3 1340.3
+## - curricular_units_1st_sem_credited             1   1238.4 1340.4
+## - curricular_units_2nd_sem_grade                1   1240.2 1342.2
+## - curricular_units_2nd_sem_without_evaluations  1   1241.3 1343.3
+## - scholarship_holder                            1   1243.3 1345.3
+## - gender                                        1   1244.1 1346.1
+## - unemployment_rate                             1   1246.9 1348.9
+## - curricular_units_2nd_sem_enrolled             1   1250.9 1352.9
+## - debtor                                        1   1252.1 1354.1
+## - curricular_units_1st_sem_approved             1   1271.6 1373.6
+## - course                                       16   1322.8 1394.8
+## - tuition_fees_up_to_date                       1   1319.5 1421.5
+## - curricular_units_2nd_sem_approved             1   1396.4 1498.4
+## 
+## Step:  AIC=1337.49
+## target ~ application_mode + application_order + course + previous_qualification + 
+##     previous_qualification_grade + nacionality + admission_grade + 
+##     displaced + educational_special_needs + debtor + tuition_fees_up_to_date + 
+##     gender + scholarship_holder + age_at_enrollment + curricular_units_1st_sem_credited + 
+##     curricular_units_1st_sem_enrolled + curricular_units_1st_sem_approved + 
+##     curricular_units_1st_sem_grade + curricular_units_1st_sem_without_evaluations + 
+##     curricular_units_2nd_sem_credited + curricular_units_2nd_sem_enrolled + 
+##     curricular_units_2nd_sem_evaluations + curricular_units_2nd_sem_approved + 
+##     curricular_units_2nd_sem_grade + curricular_units_2nd_sem_without_evaluations + 
+##     unemployment_rate + inflation_rate + gdp
+## 
+##                                                Df Deviance    AIC
+## - nacionality                                   1   1235.6 1335.6
+## - admission_grade                               1   1235.7 1335.7
+## - educational_special_needs                     1   1235.7 1335.7
+## - gdp                                           1   1235.7 1335.7
+## - application_order                             1   1235.8 1335.8
+## - previous_qualification_grade                  1   1235.9 1335.9
+## - curricular_units_1st_sem_grade                1   1236.0 1336.0
+## - application_mode                              6   1246.3 1336.3
+## - curricular_units_1st_sem_without_evaluations  1   1236.5 1336.5
+## - curricular_units_2nd_sem_evaluations          1   1236.7 1336.7
+## - inflation_rate                                1   1236.7 1336.7
+## - curricular_units_2nd_sem_credited             1   1237.2 1337.2
+## &lt;none&gt;                                              1235.5 1337.5
+## - curricular_units_1st_sem_enrolled             1   1237.7 1337.7
+## - displaced                                     1   1237.9 1337.9
+## - previous_qualification                        3   1242.1 1338.1
+## - age_at_enrollment                             1   1238.3 1338.3
+## - curricular_units_1st_sem_credited             1   1238.5 1338.5
+## - curricular_units_2nd_sem_grade                1   1240.3 1340.3
+## - curricular_units_2nd_sem_without_evaluations  1   1241.3 1341.3
+## - scholarship_holder                            1   1243.4 1343.4
+## - gender                                        1   1244.2 1344.2
+## - unemployment_rate                             1   1246.9 1346.9
+## - curricular_units_2nd_sem_enrolled             1   1252.0 1352.0
+## - debtor                                        1   1252.2 1352.2
+## - curricular_units_1st_sem_approved             1   1274.5 1374.5
+## - course                                       16   1323.0 1393.0
+## - tuition_fees_up_to_date                       1   1319.6 1419.6
+## - curricular_units_2nd_sem_approved             1   1398.4 1498.4
+## 
+## Step:  AIC=1335.6
+## target ~ application_mode + application_order + course + previous_qualification + 
+##     previous_qualification_grade + admission_grade + displaced + 
+##     educational_special_needs + debtor + tuition_fees_up_to_date + 
+##     gender + scholarship_holder + age_at_enrollment + curricular_units_1st_sem_credited + 
+##     curricular_units_1st_sem_enrolled + curricular_units_1st_sem_approved + 
+##     curricular_units_1st_sem_grade + curricular_units_1st_sem_without_evaluations + 
+##     curricular_units_2nd_sem_credited + curricular_units_2nd_sem_enrolled + 
+##     curricular_units_2nd_sem_evaluations + curricular_units_2nd_sem_approved + 
+##     curricular_units_2nd_sem_grade + curricular_units_2nd_sem_without_evaluations + 
+##     unemployment_rate + inflation_rate + gdp
+## 
+##                                                Df Deviance    AIC
+## - admission_grade                               1   1235.8 1333.8
+## - educational_special_needs                     1   1235.8 1333.8
+## - gdp                                           1   1235.8 1333.8
+## - application_order                             1   1235.9 1333.9
+## - previous_qualification_grade                  1   1236.0 1334.0
+## - curricular_units_1st_sem_grade                1   1236.1 1334.1
+## - curricular_units_1st_sem_without_evaluations  1   1236.6 1334.6
+## - curricular_units_2nd_sem_evaluations          1   1236.8 1334.8
+## - inflation_rate                                1   1236.8 1334.8
+## - curricular_units_2nd_sem_credited             1   1237.2 1335.2
+## &lt;none&gt;                                              1235.6 1335.6
+## - curricular_units_1st_sem_enrolled             1   1237.8 1335.8
+## - displaced                                     1   1238.0 1336.0
+## - application_mode                              6   1248.2 1336.2
+## - previous_qualification                        3   1242.3 1336.3
+## - age_at_enrollment                             1   1238.4 1336.4
+## - curricular_units_1st_sem_credited             1   1238.6 1336.6
+## - curricular_units_2nd_sem_grade                1   1240.4 1338.4
+## - curricular_units_2nd_sem_without_evaluations  1   1241.4 1339.4
+## - scholarship_holder                            1   1243.5 1341.5
+## - gender                                        1   1244.4 1342.4
+## - unemployment_rate                             1   1247.0 1345.0
+## - curricular_units_2nd_sem_enrolled             1   1252.3 1350.3
+## - debtor                                        1   1252.4 1350.4
+## - curricular_units_1st_sem_approved             1   1274.5 1372.5
+## - course                                       16   1323.1 1391.1
+## - tuition_fees_up_to_date                       1   1319.6 1417.6
+## - curricular_units_2nd_sem_approved             1   1398.6 1496.6
+## 
+## Step:  AIC=1333.78
+## target ~ application_mode + application_order + course + previous_qualification + 
+##     previous_qualification_grade + displaced + educational_special_needs + 
+##     debtor + tuition_fees_up_to_date + gender + scholarship_holder + 
+##     age_at_enrollment + curricular_units_1st_sem_credited + curricular_units_1st_sem_enrolled + 
+##     curricular_units_1st_sem_approved + curricular_units_1st_sem_grade + 
+##     curricular_units_1st_sem_without_evaluations + curricular_units_2nd_sem_credited + 
+##     curricular_units_2nd_sem_enrolled + curricular_units_2nd_sem_evaluations + 
+##     curricular_units_2nd_sem_approved + curricular_units_2nd_sem_grade + 
+##     curricular_units_2nd_sem_without_evaluations + unemployment_rate + 
+##     inflation_rate + gdp
+## 
+##                                                Df Deviance    AIC
+## - previous_qualification_grade                  1   1236.0 1332.0
+## - gdp                                           1   1236.0 1332.0
+## - educational_special_needs                     1   1236.0 1332.0
+## - application_order                             1   1236.2 1332.2
+## - curricular_units_1st_sem_grade                1   1236.2 1332.2
+## - curricular_units_1st_sem_without_evaluations  1   1236.8 1332.8
+## - curricular_units_2nd_sem_evaluations          1   1236.9 1332.9
+## - inflation_rate                                1   1237.0 1333.0
+## - curricular_units_2nd_sem_credited             1   1237.4 1333.4
+## &lt;none&gt;                                              1235.8 1333.8
+## - curricular_units_1st_sem_enrolled             1   1238.0 1334.0
+## - displaced                                     1   1238.2 1334.2
+## - application_mode                              6   1248.3 1334.3
+## - previous_qualification                        3   1242.3 1334.3
+## - age_at_enrollment                             1   1238.5 1334.5
+## - curricular_units_1st_sem_credited             1   1238.8 1334.8
+## - curricular_units_2nd_sem_grade                1   1240.7 1336.7
+## - curricular_units_2nd_sem_without_evaluations  1   1241.5 1337.5
+## - scholarship_holder                            1   1243.8 1339.8
+## - gender                                        1   1244.5 1340.5
+## - unemployment_rate                             1   1247.2 1343.2
+## - debtor                                        1   1252.5 1348.5
+## - curricular_units_2nd_sem_enrolled             1   1252.6 1348.6
+## - curricular_units_1st_sem_approved             1   1274.7 1370.7
+## - course                                       16   1323.3 1389.3
+## - tuition_fees_up_to_date                       1   1320.1 1416.1
+## - curricular_units_2nd_sem_approved             1   1399.3 1495.3
+## 
+## Step:  AIC=1331.97
+## target ~ application_mode + application_order + course + previous_qualification + 
+##     displaced + educational_special_needs + debtor + tuition_fees_up_to_date + 
+##     gender + scholarship_holder + age_at_enrollment + curricular_units_1st_sem_credited + 
+##     curricular_units_1st_sem_enrolled + curricular_units_1st_sem_approved + 
+##     curricular_units_1st_sem_grade + curricular_units_1st_sem_without_evaluations + 
+##     curricular_units_2nd_sem_credited + curricular_units_2nd_sem_enrolled + 
+##     curricular_units_2nd_sem_evaluations + curricular_units_2nd_sem_approved + 
+##     curricular_units_2nd_sem_grade + curricular_units_2nd_sem_without_evaluations + 
+##     unemployment_rate + inflation_rate + gdp
+## 
+##                                                Df Deviance    AIC
+## - gdp                                           1   1236.2 1330.2
+## - educational_special_needs                     1   1236.2 1330.2
+## - application_order                             1   1236.3 1330.3
+## - curricular_units_1st_sem_grade                1   1236.5 1330.5
+## - curricular_units_1st_sem_without_evaluations  1   1237.0 1331.0
+## - curricular_units_2nd_sem_evaluations          1   1237.1 1331.1
+## - inflation_rate                                1   1237.2 1331.2
+## - curricular_units_2nd_sem_credited             1   1237.6 1331.6
+## &lt;none&gt;                                              1236.0 1332.0
+## - curricular_units_1st_sem_enrolled             1   1238.2 1332.2
+## - displaced                                     1   1238.3 1332.3
+## - application_mode                              6   1248.3 1332.3
+## - previous_qualification                        3   1242.5 1332.5
+## - age_at_enrollment                             1   1238.5 1332.5
+## - curricular_units_1st_sem_credited             1   1239.0 1333.0
+## - curricular_units_2nd_sem_grade                1   1240.8 1334.8
+## - curricular_units_2nd_sem_without_evaluations  1   1241.8 1335.8
+## - scholarship_holder                            1   1243.9 1337.9
+## - gender                                        1   1244.6 1338.6
+## - unemployment_rate                             1   1247.5 1341.5
+## - debtor                                        1   1252.6 1346.6
+## - curricular_units_2nd_sem_enrolled             1   1252.7 1346.7
+## - curricular_units_1st_sem_approved             1   1274.7 1368.7
+## - course                                       16   1323.5 1387.5
+## - tuition_fees_up_to_date                       1   1320.2 1414.2
+## - curricular_units_2nd_sem_approved             1   1400.6 1494.6
+## 
+## Step:  AIC=1330.19
+## target ~ application_mode + application_order + course + previous_qualification + 
+##     displaced + educational_special_needs + debtor + tuition_fees_up_to_date + 
+##     gender + scholarship_holder + age_at_enrollment + curricular_units_1st_sem_credited + 
+##     curricular_units_1st_sem_enrolled + curricular_units_1st_sem_approved + 
+##     curricular_units_1st_sem_grade + curricular_units_1st_sem_without_evaluations + 
+##     curricular_units_2nd_sem_credited + curricular_units_2nd_sem_enrolled + 
+##     curricular_units_2nd_sem_evaluations + curricular_units_2nd_sem_approved + 
+##     curricular_units_2nd_sem_grade + curricular_units_2nd_sem_without_evaluations + 
+##     unemployment_rate + inflation_rate
+## 
+##                                                Df Deviance    AIC
+## - educational_special_needs                     1   1236.5 1328.5
+## - application_order                             1   1236.5 1328.5
+## - curricular_units_1st_sem_grade                1   1236.7 1328.7
+## - curricular_units_2nd_sem_evaluations          1   1237.3 1329.3
+## - curricular_units_1st_sem_without_evaluations  1   1237.4 1329.4
+## - inflation_rate                                1   1237.6 1329.6
+## - curricular_units_2nd_sem_credited             1   1237.8 1329.8
+## &lt;none&gt;                                              1236.2 1330.2
+## - curricular_units_1st_sem_enrolled             1   1238.3 1330.3
+## - application_mode                              6   1248.4 1330.4
+## - displaced                                     1   1238.6 1330.6
+## - previous_qualification                        3   1242.6 1330.6
+## - age_at_enrollment                             1   1238.8 1330.8
+## - curricular_units_1st_sem_credited             1   1239.2 1331.2
+## - curricular_units_2nd_sem_grade                1   1240.9 1332.9
+## - curricular_units_2nd_sem_without_evaluations  1   1242.0 1334.0
+## - scholarship_holder                            1   1244.0 1336.0
+## - gender                                        1   1244.7 1336.7
+## - unemployment_rate                             1   1247.9 1339.9
+## - debtor                                        1   1253.0 1345.0
+## - curricular_units_2nd_sem_enrolled             1   1253.2 1345.2
+## - curricular_units_1st_sem_approved             1   1274.8 1366.8
+## - course                                       16   1323.6 1385.6
+## - tuition_fees_up_to_date                       1   1320.4 1412.4
+## - curricular_units_2nd_sem_approved             1   1400.8 1492.8
+## 
+## Step:  AIC=1328.48
+## target ~ application_mode + application_order + course + previous_qualification + 
+##     displaced + debtor + tuition_fees_up_to_date + gender + scholarship_holder + 
+##     age_at_enrollment + curricular_units_1st_sem_credited + curricular_units_1st_sem_enrolled + 
+##     curricular_units_1st_sem_approved + curricular_units_1st_sem_grade + 
+##     curricular_units_1st_sem_without_evaluations + curricular_units_2nd_sem_credited + 
+##     curricular_units_2nd_sem_enrolled + curricular_units_2nd_sem_evaluations + 
+##     curricular_units_2nd_sem_approved + curricular_units_2nd_sem_grade + 
+##     curricular_units_2nd_sem_without_evaluations + unemployment_rate + 
+##     inflation_rate
+## 
+##                                                Df Deviance    AIC
+## - application_order                             1   1236.8 1326.8
+## - curricular_units_1st_sem_grade                1   1237.0 1327.0
+## - curricular_units_2nd_sem_evaluations          1   1237.6 1327.6
+## - curricular_units_1st_sem_without_evaluations  1   1237.8 1327.8
+## - inflation_rate                                1   1237.9 1327.9
+## - curricular_units_2nd_sem_credited             1   1238.1 1328.1
+## &lt;none&gt;                                              1236.5 1328.5
+## - curricular_units_1st_sem_enrolled             1   1238.6 1328.6
+## - application_mode                              6   1248.7 1328.7
+## - displaced                                     1   1238.9 1328.9
+## - previous_qualification                        3   1242.9 1328.9
+## - age_at_enrollment                             1   1239.0 1329.0
+## - curricular_units_1st_sem_credited             1   1239.6 1329.6
+## - curricular_units_2nd_sem_grade                1   1241.2 1331.2
+## - curricular_units_2nd_sem_without_evaluations  1   1242.2 1332.2
+## - scholarship_holder                            1   1244.3 1334.3
+## - gender                                        1   1245.0 1335.0
+## - unemployment_rate                             1   1248.6 1338.6
+## - debtor                                        1   1253.2 1343.2
+## - curricular_units_2nd_sem_enrolled             1   1253.6 1343.6
+## - curricular_units_1st_sem_approved             1   1275.3 1365.3
+## - course                                       16   1324.2 1384.2
+## - tuition_fees_up_to_date                       1   1321.0 1411.0
+## - curricular_units_2nd_sem_approved             1   1400.9 1490.9
+## 
+## Step:  AIC=1326.82
+## target ~ application_mode + course + previous_qualification + 
+##     displaced + debtor + tuition_fees_up_to_date + gender + scholarship_holder + 
+##     age_at_enrollment + curricular_units_1st_sem_credited + curricular_units_1st_sem_enrolled + 
+##     curricular_units_1st_sem_approved + curricular_units_1st_sem_grade + 
+##     curricular_units_1st_sem_without_evaluations + curricular_units_2nd_sem_credited + 
+##     curricular_units_2nd_sem_enrolled + curricular_units_2nd_sem_evaluations + 
+##     curricular_units_2nd_sem_approved + curricular_units_2nd_sem_grade + 
+##     curricular_units_2nd_sem_without_evaluations + unemployment_rate + 
+##     inflation_rate
+## 
+##                                                Df Deviance    AIC
+## - curricular_units_1st_sem_grade                1   1237.3 1325.3
+## - curricular_units_2nd_sem_evaluations          1   1238.0 1326.0
+## - curricular_units_1st_sem_without_evaluations  1   1238.1 1326.1
+## - inflation_rate                                1   1238.2 1326.2
+## - curricular_units_2nd_sem_credited             1   1238.4 1326.4
+## &lt;none&gt;                                              1236.8 1326.8
+## - curricular_units_1st_sem_enrolled             1   1238.9 1326.9
+## - application_mode                              6   1249.1 1327.1
+## - previous_qualification                        3   1243.2 1327.2
+## - age_at_enrollment                             1   1239.3 1327.3
+## - displaced                                     1   1239.7 1327.7
+## - curricular_units_1st_sem_credited             1   1240.0 1328.0
+## - curricular_units_2nd_sem_grade                1   1241.6 1329.6
+## - curricular_units_2nd_sem_without_evaluations  1   1242.5 1330.5
+## - scholarship_holder                            1   1244.8 1332.8
+## - gender                                        1   1245.3 1333.3
+## - unemployment_rate                             1   1248.7 1336.7
+## - debtor                                        1   1253.5 1341.5
+## - curricular_units_2nd_sem_enrolled             1   1253.9 1341.9
+## - curricular_units_1st_sem_approved             1   1275.8 1363.8
+## - course                                       16   1325.5 1383.5
+## - tuition_fees_up_to_date                       1   1321.3 1409.3
+## - curricular_units_2nd_sem_approved             1   1400.9 1488.9
+## 
+## Step:  AIC=1325.29
+## target ~ application_mode + course + previous_qualification + 
+##     displaced + debtor + tuition_fees_up_to_date + gender + scholarship_holder + 
+##     age_at_enrollment + curricular_units_1st_sem_credited + curricular_units_1st_sem_enrolled + 
+##     curricular_units_1st_sem_approved + curricular_units_1st_sem_without_evaluations + 
+##     curricular_units_2nd_sem_credited + curricular_units_2nd_sem_enrolled + 
+##     curricular_units_2nd_sem_evaluations + curricular_units_2nd_sem_approved + 
+##     curricular_units_2nd_sem_grade + curricular_units_2nd_sem_without_evaluations + 
+##     unemployment_rate + inflation_rate
+## 
+##                                                Df Deviance    AIC
+## - curricular_units_2nd_sem_evaluations          1   1238.5 1324.5
+## - inflation_rate                                1   1238.7 1324.7
+## - curricular_units_2nd_sem_credited             1   1238.8 1324.8
+## - curricular_units_1st_sem_without_evaluations  1   1238.8 1324.8
+## &lt;none&gt;                                              1237.3 1325.3
+## - curricular_units_1st_sem_enrolled             1   1239.3 1325.3
+## - application_mode                              6   1249.6 1325.6
+## - previous_qualification                        3   1243.7 1325.7
+## - age_at_enrollment                             1   1239.8 1325.8
+## - displaced                                     1   1240.2 1326.2
+## - curricular_units_1st_sem_credited             1   1240.3 1326.3
+## - curricular_units_2nd_sem_grade                1   1241.7 1327.7
+## - curricular_units_2nd_sem_without_evaluations  1   1242.9 1328.9
+## - scholarship_holder                            1   1245.2 1331.2
+## - gender                                        1   1245.8 1331.8
+## - unemployment_rate                             1   1249.0 1335.0
+## - debtor                                        1   1253.8 1339.8
+## - curricular_units_2nd_sem_enrolled             1   1254.5 1340.5
+## - curricular_units_1st_sem_approved             1   1276.8 1362.8
+## - course                                       16   1329.0 1385.0
+## - tuition_fees_up_to_date                       1   1322.5 1408.5
+## - curricular_units_2nd_sem_approved             1   1403.4 1489.4
+## 
+## Step:  AIC=1324.47
+## target ~ application_mode + course + previous_qualification + 
+##     displaced + debtor + tuition_fees_up_to_date + gender + scholarship_holder + 
+##     age_at_enrollment + curricular_units_1st_sem_credited + curricular_units_1st_sem_enrolled + 
+##     curricular_units_1st_sem_approved + curricular_units_1st_sem_without_evaluations + 
+##     curricular_units_2nd_sem_credited + curricular_units_2nd_sem_enrolled + 
+##     curricular_units_2nd_sem_approved + curricular_units_2nd_sem_grade + 
+##     curricular_units_2nd_sem_without_evaluations + unemployment_rate + 
+##     inflation_rate
+## 
+##                                                Df Deviance    AIC
+## - curricular_units_2nd_sem_credited             1   1239.7 1323.7
+## - inflation_rate                                1   1240.0 1324.0
+## - curricular_units_1st_sem_without_evaluations  1   1240.1 1324.1
+## &lt;none&gt;                                              1238.5 1324.5
+## - curricular_units_1st_sem_enrolled             1   1240.5 1324.5
+## - previous_qualification                        3   1244.9 1324.9
+## - application_mode                              6   1250.9 1324.9
+## - age_at_enrollment                             1   1241.1 1325.1
+## - displaced                                     1   1241.4 1325.4
+## - curricular_units_1st_sem_credited             1   1241.5 1325.5
+## - curricular_units_2nd_sem_grade                1   1242.8 1326.8
+## - curricular_units_2nd_sem_without_evaluations  1   1243.3 1327.3
+## - scholarship_holder                            1   1246.8 1330.8
+## - gender                                        1   1246.9 1330.9
+## - unemployment_rate                             1   1250.9 1334.9
+## - debtor                                        1   1254.8 1338.8
+## - curricular_units_2nd_sem_enrolled             1   1264.2 1348.2
+## - curricular_units_1st_sem_approved             1   1278.6 1362.6
+## - course                                       16   1329.7 1383.7
+## - tuition_fees_up_to_date                       1   1323.3 1407.3
+## - curricular_units_2nd_sem_approved             1   1429.5 1513.5
+## 
+## Step:  AIC=1323.68
+## target ~ application_mode + course + previous_qualification + 
+##     displaced + debtor + tuition_fees_up_to_date + gender + scholarship_holder + 
+##     age_at_enrollment + curricular_units_1st_sem_credited + curricular_units_1st_sem_enrolled + 
+##     curricular_units_1st_sem_approved + curricular_units_1st_sem_without_evaluations + 
+##     curricular_units_2nd_sem_enrolled + curricular_units_2nd_sem_approved + 
+##     curricular_units_2nd_sem_grade + curricular_units_2nd_sem_without_evaluations + 
+##     unemployment_rate + inflation_rate
+## 
+##                                                Df Deviance    AIC
+## - curricular_units_1st_sem_enrolled             1   1241.1 1323.1
+## - inflation_rate                                1   1241.2 1323.2
+## - curricular_units_1st_sem_without_evaluations  1   1241.5 1323.5
+## &lt;none&gt;                                              1239.7 1323.7
+## - application_mode                              6   1252.3 1324.3
+## - displaced                                     1   1242.5 1324.5
+## - previous_qualification                        3   1246.6 1324.6
+## - age_at_enrollment                             1   1242.6 1324.6
+## - curricular_units_2nd_sem_without_evaluations  1   1244.2 1326.2
+## - curricular_units_2nd_sem_grade                1   1244.5 1326.5
+## - scholarship_holder                            1   1248.0 1330.0
+## - gender                                        1   1248.1 1330.1
+## - unemployment_rate                             1   1251.7 1333.7
+## - curricular_units_1st_sem_credited             1   1252.5 1334.5
+## - debtor                                        1   1256.0 1338.0
+## - curricular_units_2nd_sem_enrolled             1   1279.9 1361.9
+## - curricular_units_1st_sem_approved             1   1282.4 1364.4
+## - course                                       16   1330.3 1382.3
+## - tuition_fees_up_to_date                       1   1325.5 1407.5
+## - curricular_units_2nd_sem_approved             1   1432.7 1514.7
+## 
+## Step:  AIC=1323.11
+## target ~ application_mode + course + previous_qualification + 
+##     displaced + debtor + tuition_fees_up_to_date + gender + scholarship_holder + 
+##     age_at_enrollment + curricular_units_1st_sem_credited + curricular_units_1st_sem_approved + 
+##     curricular_units_1st_sem_without_evaluations + curricular_units_2nd_sem_enrolled + 
+##     curricular_units_2nd_sem_approved + curricular_units_2nd_sem_grade + 
+##     curricular_units_2nd_sem_without_evaluations + unemployment_rate + 
+##     inflation_rate
+## 
+##                                                Df Deviance    AIC
+## - inflation_rate                                1   1242.3 1322.3
+## - curricular_units_1st_sem_without_evaluations  1   1242.6 1322.6
+## &lt;none&gt;                                              1241.1 1323.1
+## - application_mode                              6   1253.5 1323.5
+## - previous_qualification                        3   1247.6 1323.6
+## - displaced                                     1   1243.9 1323.9
+## - age_at_enrollment                             1   1244.0 1324.0
+## - curricular_units_2nd_sem_without_evaluations  1   1245.9 1325.9
+## - curricular_units_2nd_sem_grade                1   1245.9 1325.9
+## - gender                                        1   1249.6 1329.6
+## - scholarship_holder                            1   1249.6 1329.6
+## - unemployment_rate                             1   1253.1 1333.1
+## - debtor                                        1   1257.1 1337.1
+## - curricular_units_1st_sem_credited             1   1266.1 1346.1
+## - curricular_units_1st_sem_approved             1   1283.6 1363.6
+## - course                                       16   1333.1 1383.1
+## - tuition_fees_up_to_date                       1   1329.4 1409.4
+## - curricular_units_2nd_sem_enrolled             1   1337.5 1417.5
+## - curricular_units_2nd_sem_approved             1   1445.3 1525.3
+## 
+## Step:  AIC=1322.3
+## target ~ application_mode + course + previous_qualification + 
+##     displaced + debtor + tuition_fees_up_to_date + gender + scholarship_holder + 
+##     age_at_enrollment + curricular_units_1st_sem_credited + curricular_units_1st_sem_approved + 
+##     curricular_units_1st_sem_without_evaluations + curricular_units_2nd_sem_enrolled + 
+##     curricular_units_2nd_sem_approved + curricular_units_2nd_sem_grade + 
+##     curricular_units_2nd_sem_without_evaluations + unemployment_rate
+## 
+##                                                Df Deviance    AIC
+## - curricular_units_1st_sem_without_evaluations  1   1243.6 1321.6
+## - application_mode                              6   1254.3 1322.3
+## &lt;none&gt;                                              1242.3 1322.3
+## - previous_qualification                        3   1248.6 1322.6
+## - displaced                                     1   1245.1 1323.1
+## - age_at_enrollment                             1   1245.3 1323.3
+## - curricular_units_2nd_sem_grade                1   1246.9 1324.9
+## - curricular_units_2nd_sem_without_evaluations  1   1247.1 1325.1
+## - scholarship_holder                            1   1250.6 1328.6
+## - gender                                        1   1250.7 1328.7
+## - unemployment_rate                             1   1254.9 1332.9
+## - debtor                                        1   1258.2 1336.2
+## - curricular_units_1st_sem_credited             1   1266.9 1344.9
+## - curricular_units_1st_sem_approved             1   1284.3 1362.3
+## - course                                       16   1333.5 1381.5
+## - tuition_fees_up_to_date                       1   1331.6 1409.6
+## - curricular_units_2nd_sem_enrolled             1   1338.2 1416.2
+## - curricular_units_2nd_sem_approved             1   1445.5 1523.5
+## 
+## Step:  AIC=1321.57
+## target ~ application_mode + course + previous_qualification + 
+##     displaced + debtor + tuition_fees_up_to_date + gender + scholarship_holder + 
+##     age_at_enrollment + curricular_units_1st_sem_credited + curricular_units_1st_sem_approved + 
+##     curricular_units_2nd_sem_enrolled + curricular_units_2nd_sem_approved + 
+##     curricular_units_2nd_sem_grade + curricular_units_2nd_sem_without_evaluations + 
+##     unemployment_rate
+## 
+##                                                Df Deviance    AIC
+## &lt;none&gt;                                              1243.6 1321.6
+## - application_mode                              6   1255.8 1321.8
+## - previous_qualification                        3   1250.3 1322.3
+## - displaced                                     1   1246.4 1322.4
+## - age_at_enrollment                             1   1246.5 1322.5
+## - curricular_units_2nd_sem_grade                1   1248.2 1324.2
+## - curricular_units_2nd_sem_without_evaluations  1   1250.4 1326.4
+## - scholarship_holder                            1   1251.9 1327.9
+## - gender                                        1   1252.5 1328.5
+## - unemployment_rate                             1   1256.8 1332.8
+## - debtor                                        1   1260.0 1336.0
+## - curricular_units_1st_sem_credited             1   1267.0 1343.0
+## - curricular_units_1st_sem_approved             1   1284.3 1360.3
+## - course                                       16   1334.7 1380.7
+## - tuition_fees_up_to_date                       1   1331.6 1407.6
+## - curricular_units_2nd_sem_enrolled             1   1339.8 1415.8
+## - curricular_units_2nd_sem_approved             1   1448.0 1524.0</code></pre>
+<pre><code>## # A tibble: 39 × 5
+##    term                                     estimate std.error statistic p.value
+##    &lt;chr&gt;                                       &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;
+##  1 (Intercept)                                 2.22      1.05      2.10  3.53e-2
+##  2 application_modeInternational Student      -2.02      1.14     -1.78  7.46e-2
+##  3 application_modeOrdinance                  -0.293     1.55     -0.189 8.50e-1
+##  4 application_modeOver 23 Years Old           0.349     0.315     1.11  2.68e-1
+##  5 application_modePrevious Degree Holder     -1.01      0.582    -1.74  8.14e-2
+##  6 application_modeSpecial Contingent          0.482     0.584     0.825 4.09e-1
+##  7 application_modeTransfer or Change of C…   -0.270     0.307    -0.879 3.80e-1
+##  8 courseAgronomy                             -1.10      0.540    -2.05  4.06e-2
+##  9 courseAnimation &amp; Multimedia Design        -2.57      0.774    -3.33  8.81e-4
+## 10 courseBasic Education                       1.63      0.440     3.70  2.18e-4
+## # ℹ 29 more rows</code></pre>
+<pre><code>## # A tibble: 1 × 8
+##   null.deviance df.null logLik   AIC   BIC deviance df.residual  nobs
+##           &lt;dbl&gt;   &lt;int&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;       &lt;int&gt; &lt;int&gt;
+## 1         3880.    2895  -622. 1322. 1554.    1244.        2857  2896</code></pre>
+<p>The logistical model shows use that serveral factors played into
+students graduating. The factors that stand out the most are Debotor
+status, tutition fee up to date, scholarship holder, and gender.
+Students how have debt show a 3 times higher chance of not graduating
+out compared to those without. Tuition fees show there is an 94.7% lower
+chance of dropping out compared to those with, and scholarship holders
+had 40.8% lower odds of than non-scholarship holders of graduating.
+Lastly gender played a role in graduating rates with male students 1.66
+times more likely to dropout compared to female students.</p>
+<pre><code>## 
+## Call:
+## glm(formula = target ~ application_mode + course + previous_qualification + 
+##     displaced + debtor + tuition_fees_up_to_date + gender + scholarship_holder + 
+##     age_at_enrollment + curricular_units_1st_sem_credited + curricular_units_1st_sem_approved + 
+##     curricular_units_2nd_sem_enrolled + curricular_units_2nd_sem_approved + 
+##     curricular_units_2nd_sem_grade + curricular_units_2nd_sem_without_evaluations + 
+##     unemployment_rate, family = &quot;binomial&quot;, data = train_data)
+## 
+## Coefficients:
+##                                               Estimate Std. Error z value
+## (Intercept)                                    2.22017    1.05476   2.105
+## application_modeInternational Student         -2.02410    1.13544  -1.783
+## application_modeOrdinance                     -0.29294    1.55400  -0.189
+## application_modeOver 23 Years Old              0.34852    0.31461   1.108
+## application_modePrevious Degree Holder        -1.01360    0.58174  -1.742
+## application_modeSpecial Contingent             0.48153    0.58370   0.825
+## application_modeTransfer or Change of Course  -0.26983    0.30706  -0.879
+## courseAgronomy                                -1.10469    0.53962  -2.047
+## courseAnimation &amp; Multimedia Design           -2.57440    0.77405  -3.326
+## courseBasic Education                          1.62520    0.43962   3.697
+## courseBiofuel Production Tech                 10.42363  428.36346   0.024
+## courseCommunication Design                    -0.67252    0.45608  -1.475
+## courseEquiniculture                            0.40449    0.47746   0.847
+## courseInformatics Engineering                  1.85302    0.69935   2.650
+## courseJournalism                               0.18885    0.37202   0.508
+## courseManagement                              -0.57262    0.38169  -1.500
+## courseManagement (evening)                    -0.08437    0.42725  -0.197
+## courseNursing                                 -0.15394    0.38916  -0.396
+## courseOral Hygiene                             0.05000    0.70935   0.070
+## courseSocial Service                          -1.76332    0.48032  -3.671
+## courseSocial Service (evening)                -1.37156    0.50599  -2.711
+## courseTourism                                 -0.41211    0.40056  -1.029
+## courseVeterinary Nursing                      -0.59016    0.40063  -1.473
+## previous_qualificationHigher Education         1.57777    0.61634   2.560
+## previous_qualificationSecondary Education      0.63060    0.46944   1.343
+## previous_qualificationTechnical Education      1.31717    0.76601   1.720
+## displacedYes                                   0.29648    0.17652   1.680
+## debtorYes                                      1.12492    0.27321   4.117
+## tuition_fees_up_to_dateYes                    -2.93804    0.36948  -7.952
+## genderMale                                     0.50524    0.16879   2.993
+## scholarship_holderYes                         -0.52465    0.18533  -2.831
+## age_at_enrollment                              0.02656    0.01536   1.729
+## curricular_units_1st_sem_credited              0.35991    0.07419   4.851
+## curricular_units_1st_sem_approved             -0.53040    0.08513  -6.231
+## curricular_units_2nd_sem_enrolled              0.98411    0.10014   9.827
+## curricular_units_2nd_sem_approved             -1.03264    0.08181 -12.622
+## curricular_units_2nd_sem_grade                -0.11347    0.05487  -2.068
+## curricular_units_2nd_sem_without_evaluations  -0.39521    0.15046  -2.627
+## unemployment_rate                              0.10782    0.02987   3.610
+##                                              Pr(&gt;|z|)    
+## (Intercept)                                  0.035300 *  
+## application_modeInternational Student        0.074643 .  
+## application_modeOrdinance                    0.850479    
+## application_modeOver 23 Years Old            0.267949    
+## application_modePrevious Degree Holder       0.081445 .  
+## application_modeSpecial Contingent           0.409391    
+## application_modeTransfer or Change of Course 0.379541    
+## courseAgronomy                               0.040643 *  
+## courseAnimation &amp; Multimedia Design          0.000881 ***
+## courseBasic Education                        0.000218 ***
+## courseBiofuel Production Tech                0.980587    
+## courseCommunication Design                   0.140329    
+## courseEquiniculture                          0.396903    
+## courseInformatics Engineering                0.008058 ** 
+## courseJournalism                             0.611713    
+## courseManagement                             0.133560    
+## courseManagement (evening)                   0.843458    
+## courseNursing                                0.692418    
+## courseOral Hygiene                           0.943809    
+## courseSocial Service                         0.000241 ***
+## courseSocial Service (evening)               0.006715 ** 
+## courseTourism                                0.303554    
+## courseVeterinary Nursing                     0.140732    
+## previous_qualificationHigher Education       0.010471 *  
+## previous_qualificationSecondary Education    0.179176    
+## previous_qualificationTechnical Education    0.085519 .  
+## displacedYes                                 0.093043 .  
+## debtorYes                                    3.83e-05 ***
+## tuition_fees_up_to_dateYes                   1.84e-15 ***
+## genderMale                                   0.002760 ** 
+## scholarship_holderYes                        0.004641 ** 
+## age_at_enrollment                            0.083786 .  
+## curricular_units_1st_sem_credited            1.23e-06 ***
+## curricular_units_1st_sem_approved            4.65e-10 ***
+## curricular_units_2nd_sem_enrolled             &lt; 2e-16 ***
+## curricular_units_2nd_sem_approved             &lt; 2e-16 ***
+## curricular_units_2nd_sem_grade               0.038628 *  
+## curricular_units_2nd_sem_without_evaluations 0.008622 ** 
+## unemployment_rate                            0.000306 ***
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+## 
+## (Dispersion parameter for binomial family taken to be 1)
+## 
+##     Null deviance: 3880.1  on 2895  degrees of freedom
+## Residual deviance: 1243.6  on 2857  degrees of freedom
+##   (643 observations deleted due to missingness)
+## AIC: 1321.6
+## 
+## Number of Fisher Scoring iterations: 14</code></pre>
+<p>When examining the confusion matrix we can see the accuracy of the
+model is only 7.44%. With only 11 students being accurately being
+predicted for graduating and predicting that 244 students graduated when
+they actual dropped out. The sensitivity level predicts that the model
+can only identify 2.5% of students that will graduate. Overall the
+logistical regression model is not a good fit to predict a students
+academic success of graduation.</p>
+<pre><code>## Confusion Matrix and Statistics
+## 
+##           Reference
+## Prediction Graduate Dropout
+##   Graduate       18     239
+##   Dropout       432      45
+##                                           
+##                Accuracy : 0.0858          
+##                  95% CI : (0.0666, 0.1085)
+##     No Information Rate : 0.6131          
+##     P-Value [Acc &gt; NIR] : 1               
+##                                           
+##                   Kappa : -0.7123         
+##                                           
+##  Mcnemar&#39;s Test P-Value : 1.243e-13       
+##                                           
+##             Sensitivity : 0.04000         
+##             Specificity : 0.15845         
+##          Pos Pred Value : 0.07004         
+##          Neg Pred Value : 0.09434         
+##              Prevalence : 0.61308         
+##          Detection Rate : 0.02452         
+##    Detection Prevalence : 0.35014         
+##       Balanced Accuracy : 0.09923         
+##                                           
+##        &#39;Positive&#39; Class : Graduate        
+## </code></pre>
 <p>This is ROC (predicting prob. of graduate)</p>
 </div>
 
